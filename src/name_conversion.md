@@ -1,0 +1,5 @@
+ClassNameType
+module_files
+function_and_method_names
+variable_names
+CONSTANT_NAMES
