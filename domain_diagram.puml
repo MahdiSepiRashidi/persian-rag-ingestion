@@ -80,7 +80,6 @@ class Document {
 }
 
 class Page {
-    + id: str
     + document_id: str
     + page_number: int
     + extracted_text: str
@@ -94,10 +93,6 @@ class TextChunk {
     + metadata: ChunkMetadata
 }
 
-class VectorChunk {
-    + id: str
-    + document_id: str
-}
 
 ' Inheritance Relationships
 Content <|-- ParagraphContent
@@ -118,13 +113,11 @@ Content ||--|| ContentType : uses
 ' Notes
 note right of Document : "Aggregate Root\nContains pages and manages\ndocument-level invariants"
 
-note right of Page : "Entity\nRepresents a single page\nwith extracted content"
+note right of Page : "value object\nRepresents a single page\nwith extracted content"
 
 note right of Content : "Base class for all\ncontent types on a page"
 
 note right of TextChunk : "Text chunk for\nvector processing"
-
-note right of VectorChunk : "Vector representation\nof document content"
 
 note right of ChunkId : "Value Object\nComposite identifier"
 
