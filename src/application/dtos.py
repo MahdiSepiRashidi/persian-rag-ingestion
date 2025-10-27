@@ -16,3 +16,10 @@ class IngestChunkDTO(BaseModel):
     document_id: str  # ← for fast filtering in Chroma
     text: str
     metadata: Dict[str, Any]
+
+class RetrieveChunksDTO(BaseModel):
+    organization_id: str = Field(
+    json_schema_extra={"example": "org_123"}
+    )
+    department: str | None
+    query: str

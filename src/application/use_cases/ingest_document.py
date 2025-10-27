@@ -7,7 +7,7 @@ from dtos import UploadDocumentDTO, IngestChunkDTO
 from src.domain.entity.document import Document
 from src.domain.service.document_preprocessor import DocumentPreprocessor
 from src.domain.service.content_extractor import ContentExtractor
-from src.domain.service.vectorizer import Vectorizer
+from src.domain.service.embedder import Embedder
 
 
 class IngestDocument:
@@ -32,7 +32,7 @@ class IngestDocument:
         processed_document = self._extract_page_contents(preprocessed_document, self.content_extractor)
 
         # 2. vectorize the document
-        document_chunk_list = self._vectorize_document(processed_document, self.vectorizer)
+        document_chunk_list = self._embed_document(processed_document, self.vectorizer)
         
         # 3. Convert to IngestChunkDTO
         ingest_dtos = [
@@ -52,10 +52,10 @@ class IngestDocument:
         document.processed()
         return document
     
-    def _vectorize_document(self, document: Document, vectorizer: Vectorizer) -> List[TextChunk]:
+    def _embed_document(self, document: Document, embedder: Embedder) -> List[TextChunk]:
         document_chunk_list = []
         for page in document.page_list:
-            page_chunk_list = vectorizer.vectorize(page)
+            page_chunk_list = embedder.page_embedder(page)
             document_chunk_list.extend(page_chunk_list)
         
         return document_chunk_list
