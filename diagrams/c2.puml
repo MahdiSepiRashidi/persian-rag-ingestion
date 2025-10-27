@@ -1,4 +1,4 @@
-@startuml
+@startuml C2 diagram
 !theme plain
 skinparam backgroundColor #FFFFFF
 skinparam componentStyle rectangle
