@@ -7,6 +7,7 @@ import dotenv
 import logging
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.infrastructure.database.weaviate.migration import ensure_schema
+from src.infrastructure.database.minio.client import get_minio_client
 # from infrastructure.database.weaviate.repository.document_repository import WeaviateDocumentRepository
 # from infrastructure.database.weaviate.repository.content_repository import WeaviateContentRepository
 
@@ -27,8 +28,16 @@ if __name__ == "__main__":
         client = get_weaviate_client()
         ensure_schema(client)
         log.info("Weaviate initialized successfully")
+        
+        
     except Exception as e:
         logging.error(f"Failed to initialize Weaviate: {e}")
+        exit(1)
+    try:
+        minio_client = get_minio_client()
+        log.info("Minio initialized successfully")
+    except Exception as e:
+        logging.error(f"Failed to initialize Minio: {e}")
         exit(1)
     try:
         run(app, host="0.0.0.0", port=8000)
