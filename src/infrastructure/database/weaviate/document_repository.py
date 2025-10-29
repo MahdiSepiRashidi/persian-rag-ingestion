@@ -12,7 +12,7 @@ class WeaviateDocumentRepository(DocumentRepository):
         return id
     
     def get_by_id(self, document_id: str):
-        return self.collection.query.fetch_object_by_id(id)
+        return self.collection.query.fetch_object_by_id(document_id)
     def update(self, document: Document):
         pass
     
