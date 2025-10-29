@@ -1,12 +1,20 @@
 from abc import ABC, abstractmethod
 from typing import List
-from ..entity.text_chunk import TextChunk  # adjust path
+from ..entity.document import Document
 
 class DocumentRepository(ABC):
     @abstractmethod
-    def add_chunks(self, chunks: List[TextChunk]) -> None:
+    def create(self, document: Document) -> None:
         pass
 
     @abstractmethod
-    def get_relevant_chunks(self, query: str, top_k: int) -> List[TextChunk]:
+    def get_by_id(self, document_id: str) -> Document:
+        pass
+
+    @abstractmethod
+    def update(self, document: Document) -> None:
+        pass
+
+    @abstractmethod
+    def delete(self, document_id: str) -> None:
         pass
