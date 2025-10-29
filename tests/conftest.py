@@ -4,12 +4,12 @@ import pytest
 from weaviate import WeaviateClient
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.domain.entity.document import Document
-from weaviate.classes.config import Property, DataType
-
+from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.weaviate.definitions import DOCUMENT_CLASS
 
 # Import your repository
 from src.infrastructure.database.weaviate.document_repository import WeaviateDocumentRepository
+from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
 
 @pytest.fixture(scope="session")
 def weaviate_client():
@@ -40,6 +40,14 @@ def weaviate_client():
     client.close()
 
 @pytest.fixture(scope="session")
+def minio_client():
+    return get_minio_client()
+
+@pytest.fixture(scope="session")
+def minio_organization_repository(minio_client):
+    return MinioOrganizationRepository(minio_client)
+
+@pytest.fixture(scope="session")
 def Doc():
     document = Document(
         document_id="test",
@@ -53,7 +61,7 @@ def Doc():
     return document
 
 @pytest.fixture(scope="function")
-def repository(weaviate_client: WeaviateClient):
+def weaviate_document_repository(weaviate_client: WeaviateClient):
     """
     A function-scoped fixture that provides a repository instance
     and ensures the 'Document' collection is empty before each test.
@@ -68,4 +76,6 @@ def repository(weaviate_client: WeaviateClient):
     yield repo
     
     # Clean up *after* the test
-    collection.data.delete_many(where=None)
+    weaviate_client.collections.delete("test")
+
+

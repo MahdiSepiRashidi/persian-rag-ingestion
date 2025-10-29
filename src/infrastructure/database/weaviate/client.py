@@ -2,13 +2,13 @@
 import weaviate
 import time
 import logging
-from weaviate import Client
+from weaviate import WeaviateClient
 import os
 
 
 log = logging.getLogger(__name__)
 
-def get_weaviate_client() -> Client:
+def get_weaviate_client() -> WeaviateClient:
     """
     Returns a ready Weaviate client.
     Waits for Docker container to be healthy.

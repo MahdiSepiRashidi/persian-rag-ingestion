@@ -9,7 +9,7 @@ from weaviate.classes.query import Filter
 
 # A 'marker' to label this as an integration test (optional, but good practice)
 @pytest.mark.integration
-def test_create_and_delete(repository: WeaviateDocumentRepository, weaviate_client: WeaviateClient, Doc: Document):
+def test_create_and_delete(weaviate_document_repository: WeaviateDocumentRepository, weaviate_client: WeaviateClient, Doc: Document):
     """
     Tests that a document can be created and then deleted.
     """
@@ -21,7 +21,7 @@ def test_create_and_delete(repository: WeaviateDocumentRepository, weaviate_clie
     
     # Assuming your Document class is a Pydantic model or similar    
     # Call the method we are testing
-    id = repository.create(Doc)
+    id = weaviate_document_repository.create(Doc)
 
     # Weaviate batching can have a small indexing delay.
     # For a robust test, we wait a moment.
