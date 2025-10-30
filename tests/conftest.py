@@ -11,7 +11,7 @@ from src.infrastructure.database.weaviate.definitions import DOCUMENT_DEFINITION
 from src.infrastructure.database.weaviate.document_repository import WeaviateDocumentRepository
 from src.infrastructure.database.weaviate.weaviate_content_repository import WeaviateContentRepository
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
-
+from src.infrastructure.database.minio.object_content_repository import MinioObjectContentRepository
 @pytest.fixture(scope="session")
 def weaviate_client():
     """
@@ -54,6 +54,10 @@ def minio_client():
 @pytest.fixture(scope="session")
 def minio_organization_repository(minio_client):
     return MinioOrganizationRepository(minio_client)
+
+@pytest.fixture(scope="session")
+def minio_object_content_repository(minio_client):
+    return MinioObjectContentRepository(minio_client)
 
 @pytest.fixture(scope="session")
 def Doc():

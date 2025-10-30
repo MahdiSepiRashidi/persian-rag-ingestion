@@ -7,11 +7,11 @@ class MinioObjectContentRepository(ObjectContentRepository):
     def __init__(self, client: Minio):
         self.client = client
     
-    def create(self, organization_id:str, content_id: str, data:BinaryIO) -> None:
+    def create(self, organization_id:str, content_id: str, data:BinaryIO, length = -1) -> None:
         if not self.client.bucket_exists(organization_id):
             return Exception
         
-        self.client.put_object(organization_id, content_id, data)
+        self.client.put_object(organization_id, content_id, data, length)
         return
     
     def delete(self, organization_id: str, content_id: str):
@@ -20,4 +20,4 @@ class MinioObjectContentRepository(ObjectContentRepository):
         return
 
     def get_all(self, organization_id: str):
-        return self.client.list_objects(organization_id)
+        return list(self.client.list_objects(organization_id))
