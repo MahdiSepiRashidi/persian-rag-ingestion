@@ -11,7 +11,7 @@ async def upload_document(
     organization_id: str = Form(...),
     department: str | None = Form(None),
     file: UploadFile = File(...),
-    ingest_document: IngestDocument = Depends()
+    #ingest_document: IngestDocument = Depends()
 ):
     # 1. Read file bytes
     file_content = await file.read()
@@ -28,6 +28,6 @@ async def upload_document(
     )
 
     # 3. Execute use case
-    ingest_document.execute(dto)
+    #ingest_document.execute(dto)
 
     return {"status": "ingested", "document_id": "temp_id"}  # temp

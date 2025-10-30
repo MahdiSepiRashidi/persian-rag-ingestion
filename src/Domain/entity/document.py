@@ -1,7 +1,7 @@
 from typing import List
 
 from pydantic import BaseModel
-from ..value_object.file_type import FileType
+from ..service.ingestion_service import IngestionService
 from ..value_object.document_status import DocumentStatus
 from .page import Page
 from pydantic import Field
@@ -22,6 +22,9 @@ class Document(BaseModel):
 
     #file_size: int = Field(...,deafult=None, gt=0, le=20000000)
     #page_list: List[Page] = []
+
+    def ingest(self, ingestion_service: IngestionService):
+        pass
 
     def preprocessed(self):
         self.status = DocumentStatus.PREPROCESSED

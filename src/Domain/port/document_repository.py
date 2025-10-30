@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-from typing import List
 from ..entity.document import Document
 
 class DocumentRepository(ABC):
