@@ -1,121 +1,109 @@
 from typing import List, Dict, Any
-
+import weaviate.classes as wvc
 # =============================================================
 # 1. Document – NO VECTOR, NO INDEX
 # =============================================================
-DOCUMENT_CLASS: Dict[str, Any] = {
-    "class": "Document",
+DOCUMENT_DEFINITION =  {
+    "name": "Document",
     "description": "Metadata of an uploaded document (no vector)",
-    "vectorizer": "none",                    # No auto-vectorization
-    "vectorIndexConfig": {
-        "skip": True                         # Critical: disables HNSW index
-    },
     "properties": [
-        {
-            "name": "internal_id",
-            "dataType": ["string"],
-            "indexFilterable": True,
-            "indexSearchable": True
-        },
-        {
-            "name": "document_id",
-            "dataType": ["string"],
-            "indexFilterable": True,
-            "indexSearchable": False
-        },
-        {
-            "name": "organization_id",
-            "dataType": ["string"],
-            "indexFilterable": True,
-            "indexSearchable": False
-        },
-        {
-            "name": "file_name",
-            "dataType": ["string"]
-        },
-        {
-            "name": "file_type",
-            "dataType": ["string"]
-        },
-        {
-            "name": "file_url",
-            "dataType": ["string"]
-        },
-        {
-            "name": "page_count",
-            "dataType": ["int"]
-        },
-        {
-            "name": "created_at",
-            "dataType": ["date"]
-        }
-    ]
+        wvc.config.Property(
+            name="internal_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True,
+            index_searchable=True
+        ),
+        wvc.config.Property(
+            name="document_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True,
+            index_searchable=False
+        ),
+        wvc.config.Property(
+            name="organization_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True,
+            index_searchable=False
+        ),
+        wvc.config.Property(
+            name="file_name",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="file_type",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="file_url",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="page_count",
+            data_type=wvc.config.DataType.INT
+        ),
+        wvc.config.Property(
+            name="created_at",
+            data_type=wvc.config.DataType.DATE
+        )
+    ],
+    #"vector_config": wvc.config.Configure.Vectorizer.none(),
 }
 
 # =============================================================
 # 2. Content – HAS VECTOR (from text)
 # =============================================================
-CONTENT_CLASS: Dict[str, Any] = {
-    "class": "Content",
-    "description": "Extracted page/chunk with vector embedding",
-    "vectorizer": "text2vec-huggingface",   # or "text2vec-openai", etc.
-    "vectorIndexConfig": {
-        "distance": "cosine",                # standard for normalized embeddings
-        "efConstruction": 128,               # build-time quality
-        "maxConnections": 64,                # HNSW connectivity
-        "ef": -1,                            # auto-tune at query time
-        "cleanupIntervalSeconds": 300,
-        "dynamicEfMin": 100,
-        "dynamicEfMax": 500,
-        "dynamicEfFactor": 8,
-        "flatSearchCutoff": 40000            # brute-force for small datasets
-    },
-    "properties": [
 
-        {
-            "name": "content_id",
-            "dataType": ["string"],
-            "indexFilterable": True
-        },
-        {
-            "name": "document_id",
-            "dataType": ["string"],
-            "indexFilterable": True
-        },
-        {
-            "name": "text",
-            "dataType": ["text"],
-            "moduleConfig": {
-                "text2vec-transformers": {"skip": False}
-            }
-        },
-        {
-            "name": "pagenum",
-            "dataType": ["int"]
-        },
-        {
-            "name": "content_type",
-            "dataType": ["string"]
-        },
-        {
-            "name": "image_url",
-            "dataType": ["string"]
-        },
-        {
-            "name": "created_at",
-            "dataType": ["date"]
-        },
-        # Reference to parent Document
-        {
-            "name": "hasDocument",
-            "dataType": ["Document"],
-            "description": "Back-reference to the parent document"
-        }
-    ]
+CONTENT_DEFINITION = {
+    "name": "Content",
+    "description": "Extracted page/chunk with vector embedding",
+    "properties": [
+        wvc.config.Property(
+            name="content_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True
+        ),
+        wvc.config.Property(
+            name="document_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True
+        ),
+        wvc.config.Property(
+            name="text",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="pagenum",
+            data_type=wvc.config.DataType.INT
+        ),
+        wvc.config.Property(
+            name="content_type",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="image_url",
+            data_type=wvc.config.DataType.TEXT
+        ),
+        wvc.config.Property(
+            name="created_at",
+            data_type=wvc.config.DataType.DATE
+        ),
+        # wvc.config.Property(
+        #     name="hasDocument",
+        #     data_type=wvc.config.DataType.OBJECT,
+        #     description="Back-reference to the parent document"
+        # ),
+    ],
+    "vector_config": wvc.config.Configure.Vectors.text2vec_huggingface(
+        name="miniLM",
+        model="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+        source_properties=["text"],
+        vectorize_collection_name=False,
+        wait_for_model=True
+    )
 }
 
 # =============================================================
 # Helper
 # =============================================================
 def weaviate_schema_classes() -> List[Dict[str, Any]]:
-    return [DOCUMENT_CLASS, CONTENT_CLASS]
+    return [DOCUMENT_DEFINITION, CONTENT_DEFINITION]

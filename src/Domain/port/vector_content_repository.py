@@ -4,19 +4,19 @@ from typing import List
 
 class VectorContentRepository(ABC):
     @abstractmethod
-    def create(self, organization_id: str, content: Content) -> None:
+    def create(self, content: Content) -> None:
         pass
 
     @abstractmethod
-    def get_by_id(self, organization_id:str, content_id: str) -> Content:
+    def get_by_id(self, content_id: str) -> Content:
         pass
 
     @abstractmethod
-    def get_by_query(self, organization_id:str, query: str) -> List[Content]:
+    def get_by_query(self, query: str) -> List[Content]:
         pass
 
     @abstractmethod
-    def delete(self, organization_id:str, content_id: str) -> None:
+    def delete(self, content_id: str) -> None:
         pass
 
     def create_all(self, content_list: List[Content]):

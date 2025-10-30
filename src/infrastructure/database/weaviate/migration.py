@@ -12,14 +12,14 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
     existing = {c for c in client.collections.list_all()}
     classes_to_create = weaviate_schema_classes()
     for cls in classes_to_create:
-        name = cls["class"]
+        name = cls["name"]
         if name in existing:
             #client.collections.delete(name)
             log.info("Class %s already exists – skipping", name)
             continue
 
         try:
-            client.collections.create_from_dict(cls)
+            client.collections.create(**cls)
             log.info("Created class: %s", name)
         except weaviate.exceptions.UnexpectedStatusCodeException as e:
             if e.status_code == 422:

@@ -1,5 +1,5 @@
 from pydantic import BaseModel
-from document import Document
+#from .document import Document
 from datetime import datetime
 import uuid
 from typing import Optional
@@ -10,6 +10,6 @@ class Content(BaseModel):
     text: str
     pagenum: int
     content_type: str
-    document: Document 
+    #document: Document 
     created_at: datetime
     image_url: Optional[str]
