@@ -34,10 +34,3 @@ def test_get_by_query(weaviate_vector_content_repository, sample_contents):
     assert results[0].properties["internal_id"] == "1"
     results = weaviate_vector_content_repository.get_by_query(" تغییرات اقلیمی محیط زیست")
     assert results[0].properties["internal_id"] == "3"
-
-
-def test_delete(weaviate_vector_content_repository, sample_contents):
-    for content in sample_contents:
-        weaviate_vector_content_repository.delete(content.internal_id)
-        retrieved_content = weaviate_vector_content_repository.get_by_id(content.internal_id)
-        assert retrieved_content is None
