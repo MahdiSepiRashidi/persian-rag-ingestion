@@ -5,16 +5,7 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "langchain-experimental>=0.3.4",
-    "langchain-openai>=0.3.35",
-    "openpyxl>=3.1.5",
-    "py2puml>=0.10.0",
-    "pymupdf>=1.26.5",
-    "reportlab>=4.4.4",
     "pytest>=8.0.0",
-    "pytest-mock>=3.12.0",
-    "python-docx>=1.2.0",
-    "arabic-reshaper>=3.0.0",
     "python-bidi>=0.6.7",
     "uvicorn>=0.38.0",
     "weaviate-client>=4.17.0",
