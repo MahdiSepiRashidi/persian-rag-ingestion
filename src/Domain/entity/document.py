@@ -18,6 +18,6 @@ class Document(BaseModel):
     created_at : datetime = Field(default_factory=datetime.now)
 
     def ingest(self, ingestion_service: IngestionService):
-        pass
+        ingestion_service.ingest(self.file_url, self.file_type)
 
     

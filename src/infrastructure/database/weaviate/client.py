@@ -5,7 +5,6 @@ import logging
 from weaviate import WeaviateClient
 import os
 
-
 log = logging.getLogger(__name__)
 
 def get_weaviate_client() -> WeaviateClient:
