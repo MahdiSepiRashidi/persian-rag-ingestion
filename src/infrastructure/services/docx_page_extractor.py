@@ -2,14 +2,12 @@ from src.domain.service.page_extractor import PageExtractor
 from src.domain.value_object.page import Page
 from typing import List
 import tempfile
-import logging
 import subprocess
-from docx2pdf import convert
 from pathlib import Path
 from src.infrastructure.utils.file_loader import load_bytes
 from .pdf_page_extractor import PdfPageExtractor
 # load document
-class DocxFileExtractor(PageExtractor):
+class DocxPageExtractor(PageExtractor):
     def extract(self, file_url: str) -> List[Page]:
         # Step 1: Load DOCX bytes
         file_bytes = load_bytes(file_url)
