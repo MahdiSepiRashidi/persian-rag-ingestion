@@ -3,6 +3,9 @@ install latest python
 pip install uv
 uv sync
 
+# install libreoffice
+for windows local developers, install libreoffice and let it be in the program files
+
 # setup docker containers for weaviate and minio on windows
 install docker desktop and run it
 docker compose up -d
