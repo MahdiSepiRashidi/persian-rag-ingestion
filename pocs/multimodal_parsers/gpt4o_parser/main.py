@@ -12,18 +12,18 @@ with open(image_path, "rb") as f:
     img_bytes = f.read()
 img_b64 = base64.b64encode(img_bytes).decode("utf-8")
 
-prompt = """You are an expert OCR system with Farsi support.
-Your task is to extract structured entities from the input image.
-Entities: [Title, Subtitle, Text, Image, Table]
-Output: markdown format with bounding boxes as shown in the example.
+prompt = """You are an expert Analyzer of documents
+Your task is to answer user questions by analyzing the document.
 """
+
+question = "سلام. تولید ناخالصی امریکا چقدر است؟"
 
 response = openai.chat.completions.create(
     model="gpt-4o",
     messages=[
-        {"role": "system", "content": "You are an expert in converting images of documents into structured markdown."},
+        {"role": "system", "content": f"{prompt}"},
         {"role": "user", "content": [
-            {"type": "text", "text": prompt},
+            {"type": "text", "text": f"Output: the relevant answer to the question based on the document provided.\nQuestion: {question} "},
             {"type": "image_url", "image_url": {
             "url": f"data:image/jpeg;base64,{img_b64}"}
             }
