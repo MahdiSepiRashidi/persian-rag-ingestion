@@ -1,13 +1,14 @@
-from src.domain.service.page_extractor import PageExtractor
-from src.domain.value_object.page import Page
+from src.domain.service.page_service import PageService
+from src.domain.entity.page import Page
+from src.domain.value_object.file_type import FileType
 from typing import List
-from src.infrastructure.utils.file_loader import load_bytes
 from PIL import Image
 import io
-class ImagePageExtractor(PageExtractor):
-    def extract(self, file_url: str) -> List[Page]:
+
+class ImagePageService(PageService):
+    def extract(self, file_bytes, document_id) -> List[Page]:
         # Step 1: Load image bytes
-        image_bytes = load_bytes(file_url)
+        image_bytes = file_bytes
 
         # Step 2: Open image from bytes
         with Image.open(io.BytesIO(image_bytes)) as img:
@@ -17,4 +18,6 @@ class ImagePageExtractor(PageExtractor):
             png_bytes = png_buffer.getvalue()
 
         # Step 4: Return as a list with one Page object
-        return [Page(pagenum=1, image=png_bytes)]
+        return [Page(pagenum=1, page_bytes=png_bytes, document_id=document_id, file_type=FileType.PNG)]
+    def summarize(self, page: Page) -> Page:
+        pass

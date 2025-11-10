@@ -3,8 +3,6 @@ import weaviate
 from .definitions import weaviate_schema_classes
 
 
-log = logging.getLogger(__name__)
-
 def ensure_schema(client: weaviate.WeaviateClient) -> None:
     """
     Idempotently creates Document and Content classes.
@@ -15,7 +13,7 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
         name = cls["name"]
         if name in existing:
             #client.collections.delete(name)
-            log.info("Class %s already exists – skipping", name)
+            logging.info("Class %s already exists – skipping", name)
             continue
 
         try:

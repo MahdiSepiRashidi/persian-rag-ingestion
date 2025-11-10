@@ -6,12 +6,15 @@ from weaviate import WeaviateClient
 import os
 
 log = logging.getLogger(__name__)
-
+WEAVIATE_CLIENT = None
 def get_weaviate_client() -> WeaviateClient:
     """
     Returns a ready Weaviate client.
     Waits for Docker container to be healthy.
     """
+    global WEAVIATE_CLIENT
+    if WEAVIATE_CLIENT is not None:
+        return WEAVIATE_CLIENT
     HUGGINGFACE_TOKEN = os.getenv("HUGGINGFACE_TOKEN")
     WEAVIATE_HOST = os.getenv("WEAVIATE_HOST")
     WEAVIATE_PORT = os.getenv("WEAVIATE_PORT")

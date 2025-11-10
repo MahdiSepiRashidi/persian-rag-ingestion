@@ -1,5 +1,6 @@
 from src.domain.port.organization_repository import OrganizationRepository
 from minio import Minio
+import logging
 
 class MinioOrganizationRepository(OrganizationRepository):
     def __init__(self, client: Minio):
@@ -7,14 +8,19 @@ class MinioOrganizationRepository(OrganizationRepository):
     
     def add_organization(self, organization_id: str) -> None:
         if self.client.bucket_exists(organization_id):
+            logging.debug(f"Organization {organization_id} already exists")
             return
         
         self.client.make_bucket(organization_id)
+        logging.info(f"Organization {organization_id} created")
         return
     
     def delete_organization(self, organization_id: str):
         if self.client.bucket_exists(organization_id):
             self.client.remove_bucket(organization_id)
+            logging.info(f"Organization {organization_id} deleted")
+        else:
+            logging.debug(f"Organization {organization_id} does not exist")
         return
 
     def get_all(self):

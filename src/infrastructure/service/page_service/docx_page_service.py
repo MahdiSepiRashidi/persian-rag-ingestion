@@ -1,18 +1,15 @@
-from src.domain.service.page_extractor import PageExtractor
-from src.domain.value_object.page import Page
+from src.domain.service.page_service import PageService
+from src.domain.entity.page import Page
 from typing import List
 import tempfile
 import subprocess
 from pathlib import Path
 from src.infrastructure.utils.file_loader import load_bytes
-from .pdf_page_extractor import PdfPageExtractor
+from .pdf_page_service import PdfPageService
 # load document
-class DocxPageExtractor(PageExtractor):
-    def extract(self, file_url: str) -> List[Page]:
-        # Step 1: Load DOCX bytes
-        file_bytes = load_bytes(file_url)
+class DocxPageService(PageService):
+    def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         soffice_path = r"C:\Program Files\LibreOffice\program\soffice.exe"
-        # Step 2: Save to a temporary DOCX file
         with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as tmp_docx:
             tmp_docx.write(file_bytes)
             docx_path = tmp_docx.name
@@ -31,7 +28,11 @@ class DocxPageExtractor(PageExtractor):
         if not pdf_path.exists():
             raise RuntimeError("LibreOffice conversion failed.")
 
+        pdf_file_bytes = open(pdf_path, "rb").read()
         # Step 4: Convert PDF → PNG images
-        pdf_page_extractor = PdfPageExtractor()
-        pages = pdf_page_extractor.extract(str(pdf_path))
+        pdf_page_extractor = PdfPageService()
+        pages = pdf_page_extractor.extract(pdf_file_bytes, document_id)
         return pages
+
+    def summarize(self, page: Page) -> Page:
+        pass
