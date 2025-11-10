@@ -1,9 +1,11 @@
 print(">>> conftest.py loaded")
 
+from src.domain.value_object.file_type import FileType
 import pytest
 from weaviate import WeaviateClient
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.domain.entity.document import Document
+from src.domain.entity.page import Page
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION
 
@@ -63,6 +65,18 @@ def Doc():
         content="This is a test document."
     )
     return document
+@pytest.fixture(scope="session")
+def pdf_page():
+    with open("tests\static\pdf_page_example.pdf", "rb") as f:
+        page_bytes = f.read()
+    page = Page(
+        document_id="test",
+        pagenum=1,
+        file_type = FileType.PDF,
+        page_bytes=page_bytes,
+    )
+    return page
+
 
 @pytest.fixture(scope="session")
 def weaviate_vector_page_repository(weaviate_client: WeaviateClient):

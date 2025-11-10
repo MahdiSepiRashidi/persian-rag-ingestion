@@ -5,8 +5,16 @@ from typing import List
 import logging
 from io import BytesIO
 from PyPDF2 import PdfReader, PdfWriter
-
+from google import genai
+import os
+from pprint import pprint
 class PdfPageService(PageService):
+    def __init__(self):
+        self.genai_client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
+        self.genai_prompt = """You are an expert summarizer of pdf page. Your task is to summarize the page 
+        the page is in farsi so focus to understand them accurately.
+        The output should be in farsi. try to mention each section of page such as paragraphs, tables, images and charts contents in brief
+        """
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         bytesio_file = BytesIO(file_bytes)
         logging.info("document loaded successfully")
@@ -34,4 +42,20 @@ class PdfPageService(PageService):
         logging.info(f"{len(page_list)} pages extracted from document {document_id}")
         return page_list
     def summarize(self, page: Page) -> Page:
-        pass
+        my_file = BytesIO(page.page_bytes)
+        my_file = self.genai_client.files.upload(
+            file=my_file,
+            config={"mime_type": "application/pdf"}  # adjust MIME type appropriately
+        )
+
+        response = self.genai_client.models.generate_content(
+            model="gemma-3-27b-it",
+            contents=[
+                my_file,
+                self.genai_prompt
+            ],
+        )
+
+        resp = response.text.replace("\u200c", " ")
+        page.summary = resp
+        return page
