@@ -1,4 +1,4 @@
-from src.infrastructure.factory.page_extractor_factory import PageExtractorFactoryImpl
+from src.infrastructure.factory.page_service_factory import PageExtractorFactoryImpl
 from src.domain.service.ingestion_service import IngestionService
 from src.application.use_cases.ingest_document import IngestDocument
 from src.infrastructure.database.minio.object_repository import MinioObjectRepository

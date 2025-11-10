@@ -13,6 +13,15 @@ class Page(BaseModel, use_enum_values=True):
     
     summary: str = None
     object_id: str = None
-    status: PageStatus = PageStatus.BYTES_LOADED.value
+    status: PageStatus = Field(default_factory=lambda: PageStatus.BYTES_LOADED.value)
     created_at: datetime = Field(default_factory=datetime.now)
+
+    def summary_created(self):
+        self.status = PageStatus.SUMMARY_CREATED.value
+    
+    def object_persisted(self):
+        self.status = PageStatus.OBJECT_PERSISTED.value
+    
+    def vector_persisted(self):
+        self.status = PageStatus.VECTOR_PERSISTED.value
 

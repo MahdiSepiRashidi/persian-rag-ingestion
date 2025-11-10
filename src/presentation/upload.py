@@ -2,32 +2,34 @@
 from fastapi import APIRouter, File, Form, UploadFile, Depends
 from src.application.use_cases.ingest_document import IngestDocument
 from src.application.dtos import UploadDocumentDTO
-
+from dependencies import get_ingest_document
+from src.domain.value_object.file_type import FileType
+import logging
+from pprint import pprint
 
 router = APIRouter()
 
 @router.post("/upload")
 async def upload_document(
     organization_id: str = Form(...),
-    department: str | None = Form(None),
     file: UploadFile = File(...),
-    #ingest_document: IngestDocument = Depends()
+    ingest_document: IngestDocument = Depends(get_ingest_document)
 ):
     # 1. Read file bytes
-    file_content = await file.read()
+    file_bytes = await file.read()
     file_name = file.filename or "unknown"
-    file_type = file.content_type or file_name.split(".")[-1]
-
+    file_type = file.content_type.split("/")[-1]
+    file_size = file.size
     # 2. Build DTO
     dto = UploadDocumentDTO(
         organization_id=organization_id,
-        department=department,
-        file_content=file_content,
+        file_bytes=file_bytes,
         file_name=file_name,
-        file_type=file_type
+        file_type=FileType(file_type)
     )
+    logging.debug(f"file fetched through api successfully:\n {pprint(dto.model_dump(exclude={"file_bytes"}))}\n")
 
     # 3. Execute use case
-    #ingest_document.execute(dto)
+    ingest_document.execute(dto)
 
     return {"status": "ingested", "document_id": "temp_id"}  # temp

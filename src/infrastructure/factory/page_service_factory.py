@@ -5,13 +5,26 @@ from src.infrastructure.service.page_service.pdf_page_service import PdfPageServ
 
 from src.infrastructure.service.page_service.docx_page_service import DocxPageService
 from src.infrastructure.service.page_service.image_page_service import ImagePageService
+
+PDF_PAGE_SERVICE = None
+DOCX_PAGE_SERVICE = None
+IMAGE_PAGE_SERVICE = None
 class PageExtractorFactoryImpl(PageServiceFactory):
     def create(self, file_type: FileType) -> PageService:
+        global PDF_PAGE_SERVICE
+        global DOCX_PAGE_SERVICE
+        global IMAGE_PAGE_SERVICE
         if file_type == FileType.PDF:
-            return PdfPageService()
+            if PDF_PAGE_SERVICE is None:
+                PDF_PAGE_SERVICE = PdfPageService()
+            return PDF_PAGE_SERVICE
         elif file_type == FileType.DOCX:
-            return DocxPageService()
+            if DOCX_PAGE_SERVICE is None:
+                DOCX_PAGE_SERVICE = DocxPageService()
+            return DOCX_PAGE_SERVICE
         elif file_type in [FileType.PNG, FileType.JPG, FileType.JPEG]:
-            return ImagePageService()
+            if IMAGE_PAGE_SERVICE is None:
+                IMAGE_PAGE_SERVICE = ImagePageService()
+            return IMAGE_PAGE_SERVICE
         else:
             raise ValueError(f"Unsupported file type: {file_type}")

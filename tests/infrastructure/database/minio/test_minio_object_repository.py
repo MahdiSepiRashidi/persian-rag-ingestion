@@ -7,10 +7,11 @@ from src.infrastructure.database.minio.object_repository import MinioObjectRepos
 def test_create_object_success(minio_object_repository, minio_client, minio_organization_repository):
     bucket_name = "test-bucket"
     content_id = "content_id"
-    data :bytes = b"test data"
+    with open("tests\static\pdf_page_example.pdf", "rb") as f:
+        data = f.read()
 
     minio_organization_repository.add_organization(bucket_name)
-    minio_object_repository.create(bucket_name, content_id, data)
+    minio_object_repository.create(bucket_name, content_id,  "pdf", data)
     
     # Verify object exists
     objects = minio_object_repository.get_all(bucket_name)

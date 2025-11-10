@@ -15,7 +15,7 @@ class Document(BaseModel, use_enum_values=True):
     file_bytes: bytes
     object_id: str = None
     page_count: int | None = Field(default=None, gt=0, le=10)
-    status: DocumentStatus = DocumentStatus.BYTES_LOADED 
+    status: DocumentStatus = DocumentStatus.BYTES_LOADED.value
 
     created_at : datetime = Field(default_factory=datetime.now)
 

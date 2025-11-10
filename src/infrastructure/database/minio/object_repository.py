@@ -6,17 +6,18 @@ from minio import Minio
 from src.domain.exception import OrganizationNotFound
 from src.domain.entity.page import Page
 from src.domain.value_object.page_status import PageStatus
+from src.domain.value_object.file_type import FileType
 
 class MinioObjectRepository(ObjectRepository):
     def __init__(self, client: Minio):
         self.client = client
     
-    def create(self, organization_id:str, object_id: str, data:bytes) -> str:
+    def create(self, organization_id:str, object_id: str, file_type: str, data:bytes) -> str:
         if not self.client.bucket_exists(organization_id):
             raise OrganizationNotFound(organization_id)
         length = len(data)
         binary_io_data = io.BytesIO(data)
-        res = self.client.put_object(organization_id, object_id, binary_io_data, length)
+        res = self.client.put_object(organization_id, object_id, binary_io_data, length, content_type="application/"+file_type)
         return res.object_name
     
     def create_all(self, organization_id: str, object_list: List[Page]) -> List[str]:

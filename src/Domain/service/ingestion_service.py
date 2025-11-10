@@ -1,10 +1,20 @@
-from src.domain.factory.page_extractor_factory import PageExtractorFactory
-from src.domain.entity.content import Content
+from src.domain.factory.page_service_factory import PageServiceFactory
+from src.domain.entity.page import Page
 from typing import List
+from src.domain.value_object.file_type import FileType
+from src.domain.value_object.page_status import PageStatus
+from src.domain.exception import PageSummarizationFailed
 
 class IngestionService:
-    def __init__(self, page_extractor_factory: PageExtractorFactory):
-        self.page_extractor_factory = page_extractor_factory
-    def ingest(self, document_url: str, file_type: str) -> List[Content]:
-        page_extractor = self.page_extractor_factory.create(file_type)
-        page_extractor.extract(document_url)
+    def __init__(self, page_service_factory: PageServiceFactory):
+        self.page_service_factory = page_service_factory
+    def ingest(self, file_bytes: bytes, file_type: FileType, document_id:str) -> List[Page]:
+        page_service = self.page_service_factory.create(FileType(file_type))
+        pages = page_service.extract(file_bytes, document_id)
+        for page in pages:
+            page = page_service.summarize(page)
+            if page.summary:
+                page.summary_created()
+            else:
+                raise PageSummarizationFailed(page.internal_id)
+        return pages

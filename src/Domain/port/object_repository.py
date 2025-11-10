@@ -1,11 +1,10 @@
 from abc import ABC, abstractmethod
-from typing import BinaryIO
 from src.domain.entity.page import Page
 from typing import List
 
 class ObjectRepository(ABC):
     @abstractmethod
-    def create(self, organization_id: str, object_id: str, data:BinaryIO):
+    def create(self, organization_id: str, object_id: str, file_type: str, data:bytes, ):
         pass
     
     @abstractmethod
