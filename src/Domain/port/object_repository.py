@@ -1,14 +1,15 @@
 from abc import ABC, abstractmethod
 from src.domain.entity.page import Page
 from typing import List
-
+from src.domain.dtos import PersistObjectDTO
+import uuid
 class ObjectRepository(ABC):
     @abstractmethod
-    def create(self, organization_id: str, object_id: str, file_type: str, data:bytes, ):
+    def create(self, upload_object_dto: PersistObjectDTO) -> str:
         pass
     
     @abstractmethod
-    def delete(self, organization_id: str, object_id: str):
+    def delete(self, organization_id: str, object_name: str):
         pass
 
     def create_all(self, organization_id: str, object_list: List[Page]):
@@ -16,4 +17,8 @@ class ObjectRepository(ABC):
 
     @abstractmethod
     def get_all(self, organization_id: str):
+        pass
+
+    @abstractmethod
+    def get_presigned_url(self, organization_id: str, object_id: str):
         pass

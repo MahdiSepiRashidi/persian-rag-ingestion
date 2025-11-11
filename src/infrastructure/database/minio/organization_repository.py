@@ -6,14 +6,14 @@ class MinioOrganizationRepository(OrganizationRepository):
     def __init__(self, client: Minio):
         self.client = client
     
-    def add_organization(self, organization_id: str) -> None:
+    def add_organization(self, organization_id: str) -> str:
         if self.client.bucket_exists(organization_id):
             logging.debug(f"Organization {organization_id} already exists")
-            return
+            return organization_id
         
         self.client.make_bucket(organization_id)
         logging.info(f"Organization {organization_id} created")
-        return
+        return organization_id
     
     def delete_organization(self, organization_id: str):
         if self.client.bucket_exists(organization_id):

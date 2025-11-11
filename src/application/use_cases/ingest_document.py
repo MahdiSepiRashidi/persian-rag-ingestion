@@ -2,7 +2,7 @@ import logging
 from pprint import pprint
 
 from src.domain.entity.document import Document
-from src.application.dtos import UploadDocumentDTO
+from src.application.dtos import IngestDocumentDTO
 from src.domain.service.ingestion_service import IngestionService
 from src.domain.port.vector_repository import VectorRepository
 from src.domain.port.object_repository import ObjectRepository
@@ -24,12 +24,12 @@ class IngestDocument:
         self.organization_repo = organization_repo
 
 
-    def execute(self, upload_dto: UploadDocumentDTO) -> None:
+    def execute(self, ingest_dto: IngestDocumentDTO) -> None:
         document = Document(
-            organization_id=upload_dto.organization_id,
-            file_name=upload_dto.file_name,
-            file_type=upload_dto.file_type,
-            file_bytes=upload_dto.file_bytes,
+            organization_id=ingest_dto.organization_id,
+            file_name=ingest_dto.file_name,
+            file_type=ingest_dto.file_type,
+            file_bytes=ingest_dto.file_bytes,
         )
         logging.debug(f"Document {document.internal_id} created:\n{pprint(document.model_dump(exclude="file_bytes"))}\n")
         page_list = document.ingest(self.ingestion_service)

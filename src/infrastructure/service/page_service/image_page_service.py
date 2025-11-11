@@ -1,6 +1,6 @@
 from src.domain.service.page_service import PageService
 from src.domain.entity.page import Page
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 from typing import List
 from PIL import Image
 import io
@@ -18,6 +18,6 @@ class ImagePageService(PageService):
             png_bytes = png_buffer.getvalue()
 
         # Step 4: Return as a list with one Page object
-        return [Page(pagenum=1, page_bytes=png_bytes, document_id=document_id, file_type=FileType.PNG)]
+        return [Page(pagenum=1, page_bytes=png_bytes, document_id=document_id, file_type=ObjectType.PNG)]
     def summarize(self, page: Page) -> Page:
         pass

@@ -4,14 +4,14 @@ from pydantic import Field
 import uuid
 from datetime import datetime
 from src.domain.value_object.document_status import DocumentStatus
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 
 class Document(BaseModel, use_enum_values=True):
 
     internal_id: str =str(uuid.uuid4())
     organization_id: str
     file_name: str
-    file_type: FileType
+    file_type: ObjectType
     file_bytes: bytes
     object_id: str = None
     page_count: int | None = Field(default=None, gt=0, le=10)

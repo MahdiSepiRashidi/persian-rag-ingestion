@@ -1,18 +1,16 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel
 from datetime import datetime
 import uuid
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 from src.domain.value_object.page_status import PageStatus
 from pydantic import Field
 class Page(BaseModel, use_enum_values=True):
     internal_id: str =str(uuid.uuid4())
     document_id: str
     pagenum: int
-    file_type: FileType
+    file_type: ObjectType
     page_bytes: bytes | None
-    
     summary: str = None
-    object_id: str = None
     status: PageStatus = Field(default_factory=lambda: PageStatus.BYTES_LOADED.value)
     created_at: datetime = Field(default_factory=datetime.now)
 

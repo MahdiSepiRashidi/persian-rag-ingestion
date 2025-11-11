@@ -6,7 +6,10 @@ from src.infrastructure.database.weaviate.weaviate_vector_page_repository import
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
+from src.application.use_cases.upload_object import UploadObject
+
 INGEST_DOCUMENT = None
+UPLOAD_OBJECT = None
 
 def get_ingest_document():
     global INGEST_DOCUMENT
@@ -24,3 +27,13 @@ def get_ingest_document():
         organization_repo=organization_repo
     )
     return INGEST_DOCUMENT
+
+def get_upload_object():
+    global INGEST_DOCUMENT
+    if INGEST_DOCUMENT is not None:
+        return INGEST_DOCUMENT
+    object_repo = MinioObjectRepository(get_minio_client())
+    organization_repo = MinioOrganizationRepository(get_minio_client())
+    UPLOAD_OBJECT = UploadObject(object_repo, organization_repo)
+    return UPLOAD_OBJECT
+

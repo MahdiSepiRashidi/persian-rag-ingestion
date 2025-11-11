@@ -1,23 +1,24 @@
 from fastapi import APIRouter, Form, Depends
-from src.application.use_cases.retrieve_content import RetrieveContent
-from src.application.dtos import RetrieveContentDTO
+#from src.application.use_cases.retrieve_pages import RetrievePages
+from src.application.dtos import RetrievePagesDTO
+#from dependencies import get_retrieve_pages
 
 
 router = APIRouter()
 
 @router.post("/retrieve")
-async def retrieve_content(
+async def retrieve_pages(
     organization_id: str = Form(...),
         query: str = Form(...),
-    #retrieve_content: RetrieveContent = Depends()
+    #retrieve_pages: RetrievePages = Depends(get_retrieve_pages)
 ):
 
-    dto = RetrieveContentDTO(
+    dto = RetrievePagesDTO(
         organization_id=organization_id,
         query=query
     )
 
     # 3. Execute use case
-    #content_list = retrieve_chunks.execute(dto)
+    page_list = retrieve_pages.execute(dto)
 
-    return {"status": "success", "content_list": content_list}
+    return {"status": "success", "content_list": page_list}

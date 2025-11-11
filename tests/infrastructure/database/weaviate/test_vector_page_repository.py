@@ -1,14 +1,14 @@
 import pytest
 from datetime import datetime
 from src.domain.entity.page import Page
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 
 @pytest.fixture(scope="module")
 def sample_contents():
     return [
-        Page(internal_id='1', document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, file_type=FileType.PDF, page_bytes=None, created_at=datetime.now()),
-        Page(internal_id='2', document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, file_type=FileType.PDF, page_bytes=None, created_at=datetime.now()),
-        Page(internal_id='3', document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, file_type=FileType.PDF, page_bytes=None, created_at=datetime.now())
+        Page(internal_id='1', document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now()),
+        Page(internal_id='2', document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now()),
+        Page(internal_id='3', document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now())
     ]
 
 

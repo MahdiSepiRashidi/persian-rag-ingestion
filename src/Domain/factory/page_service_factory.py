@@ -1,6 +1,6 @@
 from src.domain.service.page_service import PageService
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 
 class PageServiceFactory:
-    def create(self, file_type: FileType) -> PageService:
+    def create(self, file_type: ObjectType) -> PageService:
         pass

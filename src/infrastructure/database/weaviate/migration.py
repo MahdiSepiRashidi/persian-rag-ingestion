@@ -8,6 +8,8 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
     Idempotently creates Document and Content classes.
     """
     existing = {c for c in client.collections.list_all()}
+    # for name in existing:
+    #     client.collections.delete(name)
     classes_to_create = weaviate_schema_classes()
     for cls in classes_to_create:
         name = cls["name"]
@@ -18,18 +20,18 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
 
         try:
             client.collections.create(**cls)
-            log.info("Created class: %s", name)
+            logging.info("Created class: %s", name)
         except weaviate.exceptions.UnexpectedStatusCodeException as e:
             if e.status_code == 422:
-                log.info("Class %s already created (race condition)", name, e)
+                logging.info("Class %s already created (race condition)", name, e)
             else:
-                log.exception("Failed to create class %s", name)
+                logging.exception("Failed to create class %s", name)
                 raise
 
     # Warm up the vectorizer model (triggers download if missing)
     if "Content" not in existing:
-        log.info("Warming up text2vec-transformers model...")
+        logging.info("Warming up text2vec-transformers model...")
         try:
             client.collections.get("Content")
         except Exception as e:
-            log.warning("Could not warm up model: %s", e)
+            logging.warning("Could not warm up model: %s", e)

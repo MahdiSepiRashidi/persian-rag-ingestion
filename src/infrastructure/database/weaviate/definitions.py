@@ -10,7 +10,7 @@ PAGE_DEFINITION = {
     "description": "Extracted page with vector embedding",
     "properties": [
         wvc.config.Property(
-            name="page_id",
+            name="internal_id",
             data_type=wvc.config.DataType.TEXT,
             index_filterable=True
         ),
@@ -28,11 +28,7 @@ PAGE_DEFINITION = {
             data_type=wvc.config.DataType.INT
         ),
         wvc.config.Property(
-            name="content_type",
-            data_type=wvc.config.DataType.TEXT
-        ),
-        wvc.config.Property(
-            name="image_url",
+            name="file_type",
             data_type=wvc.config.DataType.TEXT
         ),
         wvc.config.Property(

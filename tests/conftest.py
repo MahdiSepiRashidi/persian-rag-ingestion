@@ -1,6 +1,6 @@
 print(">>> conftest.py loaded")
 
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 import pytest
 from weaviate import WeaviateClient
 from src.infrastructure.database.weaviate.client import get_weaviate_client
@@ -12,6 +12,7 @@ from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION
 from src.infrastructure.database.weaviate.weaviate_vector_page_repository import WeaviateVectorPageRepository
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
 from src.infrastructure.database.minio.object_repository import MinioObjectRepository
+from src.domain.dtos import PersistObjectDTO
 @pytest.fixture(scope="session")
 def weaviate_client():
     """
@@ -24,7 +25,7 @@ def weaviate_client():
     except Exception as e:
         pytest.fail(f"Failed to connect to Weaviate: {e}")
 
-    vector_content_collection_name = "content_test"
+    vector_content_collection_name = "page_test"
 
     if client.collections.exists(vector_content_collection_name):
         client.collections.delete(vector_content_collection_name)
@@ -72,7 +73,7 @@ def pdf_page():
     page = Page(
         document_id="test",
         pagenum=1,
-        file_type = FileType.PDF,
+        file_type = ObjectType.PDF,
         page_bytes=page_bytes,
     )
     return page
@@ -85,5 +86,17 @@ def weaviate_vector_page_repository(weaviate_client: WeaviateClient):
     and ensures the 'Document' collection is empty before each test.
     """    
     # Provide the repository instance to the test
-    repo = WeaviateVectorPageRepository(weaviate_client, "content_test")
+    repo = WeaviateVectorPageRepository(weaviate_client, "page_test")
     yield repo
+@pytest.fixture(scope="session")
+def persist_object_dto():
+    with open("tests\static\pdf_page_example.pdf", "rb") as f:
+        data = f.read()
+    length = len(data)
+    return PersistObjectDTO(
+        organization_id="test",
+        object_name="test",
+        data=data,
+        object_type=ObjectType.PDF.value,
+        length=length
+    )

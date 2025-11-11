@@ -1,6 +1,6 @@
 from src.domain.service.page_service import PageService
 from src.domain.entity.page import Page
-from src.domain.value_object.file_type import FileType
+from src.domain.value_object.object_type import ObjectType
 from typing import List
 import logging
 from io import BytesIO
@@ -36,7 +36,7 @@ class PdfPageService(PageService):
                 document_id=document_id,
                 pagenum=i+1,
                 page_bytes=page_bytes,
-                file_type=FileType.PDF
+                file_type=ObjectType.PDF
             ))
 
         logging.info(f"{len(page_list)} pages extracted from document {document_id}")
