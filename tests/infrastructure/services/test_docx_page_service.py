@@ -8,6 +8,6 @@ def test_docx_page_extractor():
     pages = docx_page_service.extract(file_bytes, document_id="test_document_id")
     for page in pages:
         with open(f"tests/static/output/docx_page_{pages.index(page)}.pdf", "wb") as f:
-            f.write(page.page_bytes)
+            f.write(page.data)
     
     assert len(pages) > 0

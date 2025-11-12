@@ -17,14 +17,14 @@ class UploadObjectResponse(BaseDomainModel):
     presigned_url: str
     object_name: str
 
-class IngestDocumentDTO(BaseDomainModel):
-    organization_id: str = Field(
-    json_schema_extra={"example": "org_123"}
-    )
-    file_bytes: bytes
-    file_name: str
-    file_type: ObjectType
-    file_size: int
+class IngestObjectDTO(BaseDomainModel):
+    organization_id: str
+    object_id: str
+
+class IngestObjectResponse(BaseDomainModel):
+    status: str
+    object_id: str
+    organization_id: str
 
 class RetrievePagesDTO(BaseDomainModel):
     organization_id: str = Field(

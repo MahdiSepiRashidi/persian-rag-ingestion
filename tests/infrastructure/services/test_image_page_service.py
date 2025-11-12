@@ -8,6 +8,6 @@ def test_image_page_service():
     pages = image_page_service.extract(file_bytes, document_id="test_document_id")
     for page in pages:
         with open(f"tests/static/output/image_page_{page.pagenum}.png", "wb") as f:
-            f.write(page.page_bytes)
+            f.write(page.data)
     
     assert len(pages) > 0

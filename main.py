@@ -5,6 +5,7 @@ from uvicorn import run
 import logging
 from src.presentation import upload
 from src.presentation import retrieve
+from src.presentation import ingest
 import dotenv
 import logging
 from src.infrastructure.database.weaviate.migration import ensure_schema
@@ -37,6 +38,7 @@ if __name__ == "__main__":
     app = FastAPI()
     app.include_router(upload.router)
     app.include_router(retrieve.router)
+    app.include_router(ingest.router)
 
 
 

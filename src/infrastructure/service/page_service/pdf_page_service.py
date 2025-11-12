@@ -35,14 +35,14 @@ class PdfPageService(PageService):
             page_list.append(Page(
                 document_id=document_id,
                 pagenum=i+1,
-                page_bytes=page_bytes,
-                file_type=ObjectType.PDF
+                data=page_bytes,
+                object_type=ObjectType.PDF
             ))
 
         logging.info(f"{len(page_list)} pages extracted from document {document_id}")
         return page_list
     def summarize(self, page: Page) -> Page:
-        my_file = BytesIO(page.page_bytes)
+        my_file = BytesIO(page.data)
         my_file = self.genai_client.files.upload(
             file=my_file,
             config={"mime_type": "application/pdf"}  # adjust MIME type appropriately

@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 from src.domain.entity.page import Page
 from typing import List
 from src.domain.dtos import PersistObjectDTO
-import uuid
+from src.domain.entity.document import Document
 class ObjectRepository(ABC):
     @abstractmethod
     def create(self, upload_object_dto: PersistObjectDTO) -> str:
@@ -21,4 +21,8 @@ class ObjectRepository(ABC):
 
     @abstractmethod
     def get_presigned_url(self, organization_id: str, object_id: str):
+        pass
+
+    @abstractmethod
+    def get_document(self, organization_id: str, object_id: str) -> Document:
         pass

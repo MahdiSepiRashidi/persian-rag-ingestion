@@ -18,6 +18,6 @@ class ImagePageService(PageService):
             png_bytes = png_buffer.getvalue()
 
         # Step 4: Return as a list with one Page object
-        return [Page(pagenum=1, page_bytes=png_bytes, document_id=document_id, file_type=ObjectType.PNG)]
+        return [Page(pagenum=1, data=png_bytes, document_id=document_id, object_type=ObjectType.PNG)]
     def summarize(self, page: Page) -> Page:
         pass

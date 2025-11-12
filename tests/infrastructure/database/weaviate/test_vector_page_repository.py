@@ -6,9 +6,9 @@ from src.domain.value_object.object_type import ObjectType
 @pytest.fixture(scope="module")
 def sample_contents():
     return [
-        Page(internal_id='1', document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now()),
-        Page(internal_id='2', document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now()),
-        Page(internal_id='3', document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, file_type=ObjectType.PDF, page_bytes=None, created_at=datetime.now())
+        Page(object_id='1', document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
+        Page(object_id='2', document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
+        Page(object_id='3', document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, object_type=ObjectType.PDF, data=None, created_at=datetime.now())
     ]
 
 
@@ -32,6 +32,6 @@ def test_get_by_query(weaviate_vector_page_repository, sample_contents):
     for content in sample_contents:
         content_id = weaviate_vector_page_repository.create(content)
     results = weaviate_vector_page_repository.get_by_query('هوش مصنوعی')
-    assert results[0].properties["internal_id"] == "1"
+    assert results[0].properties["object_id"] == "1"
     results = weaviate_vector_page_repository.get_by_query(" تغییرات اقلیمی محیط زیست")
-    assert results[0].properties["internal_id"] == "3"
+    assert results[0].properties["object_id"] == "3"

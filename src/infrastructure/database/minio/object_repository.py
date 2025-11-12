@@ -3,11 +3,13 @@ import io
 from typing import List
 from src.domain.port.object_repository import ObjectRepository
 from minio import Minio
-from src.domain.exception import OrganizationNotFound
+from minio.error import S3Error
+from src.domain.exception import OrganizationNotFound, ObjectNotFound
 from src.domain.entity.page import Page
 from src.domain.value_object.page_status import PageStatus
 from src.domain.dtos import PersistObjectDTO
-import uuid
+from src.domain.entity.document import Document
+
 
 
 class MinioObjectRepository(ObjectRepository):
@@ -19,14 +21,14 @@ class MinioObjectRepository(ObjectRepository):
             raise OrganizationNotFound(dto.organization_id)
         binary_io_data = io.BytesIO(dto.data)
         res = self.client.put_object(dto.organization_id, dto.id, binary_io_data, dto.length, content_type="application/" +
-                                     dto.object_type, metadata={"object_name": dto.object_name, "parent_object_id": dto.parent_object_id})
+                                     dto.object_type, metadata={"obj_name": dto.object_name, "parent_object_id": dto.parent_object_id})
         return res.object_name
 
     def create_all(self, organization_id: str, object_list: List[Page]) -> List[str]:
         object_id_list = []
         for page in object_list:
             page.object_id = self.create(
-                organization_id, page.internal_id, page.page_bytes)
+                organization_id, page.object_id, page.data)
             object_id_list.append(page.object_id)
             page.status = PageStatus.OBJECT_PERSISTED
         return object_id_list
@@ -48,3 +50,20 @@ class MinioObjectRepository(ObjectRepository):
         if not self.client.bucket_exists(organization_id):
             raise OrganizationNotFound(organization_id)
         return self.client.presigned_get_object(organization_id, object_id)
+    
+    def get_document(self, organization_id: str, object_id: str) -> Document:
+        if not self.client.bucket_exists(organization_id):
+            raise OrganizationNotFound(organization_id)
+        try:
+            obj = self.client.get_object(organization_id, object_id)
+        except S3Error as e:
+            raise ObjectNotFound(organization_id, object_id)
+        metadata = self.client.stat_object(organization_id, object_id).metadata
+        return Document(
+            organization_id=organization_id,
+            object_id=object_id,
+            object_name=metadata["x-amz-meta-obj_name"],
+            file_type=metadata["content-type"].split("/")[-1],
+            data=obj.data,
+            
+        )

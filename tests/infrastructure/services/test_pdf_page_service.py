@@ -10,7 +10,7 @@ def test_pdf_page_extractor_service():
 
     for page in pages:
         with open(f"tests/static/output/pdf_page_{page.pagenum}.pdf", "wb") as f:
-            f.write(page.page_bytes)
+            f.write(page.data)
     
     assert len(pages) > 0
 

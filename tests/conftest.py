@@ -59,7 +59,7 @@ def Doc():
     document = Document(
         document_id="test",
         organization_id="test",
-        file_name="test",
+        object_id="test",
         file_type="test",
         file_url="test",
         page_count=1,
@@ -73,8 +73,8 @@ def pdf_page():
     page = Page(
         document_id="test",
         pagenum=1,
-        file_type = ObjectType.PDF,
-        page_bytes=page_bytes,
+        object_type = ObjectType.PDF,
+        data=page_bytes,
     )
     return page
 

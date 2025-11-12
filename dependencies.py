@@ -29,9 +29,9 @@ def get_ingest_document():
     return INGEST_DOCUMENT
 
 def get_upload_object():
-    global INGEST_DOCUMENT
-    if INGEST_DOCUMENT is not None:
-        return INGEST_DOCUMENT
+    global UPLOAD_OBJECT
+    if UPLOAD_OBJECT is not None:
+        return UPLOAD_OBJECT
     object_repo = MinioObjectRepository(get_minio_client())
     organization_repo = MinioOrganizationRepository(get_minio_client())
     UPLOAD_OBJECT = UploadObject(object_repo, organization_repo)
