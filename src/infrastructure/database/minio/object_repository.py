@@ -20,7 +20,7 @@ class MinioObjectRepository(ObjectRepository):
         if not self.client.bucket_exists(dto.organization_id):
             raise OrganizationNotFound(dto.organization_id)
         binary_io_data = io.BytesIO(dto.data)
-        res = self.client.put_object(dto.organization_id, dto.id, binary_io_data, dto.length, content_type="application/" +
+        res = self.client.put_object(dto.organization_id, dto.object_id, binary_io_data, dto.length, content_type="application/" +
                                      dto.object_type, metadata={"obj_name": dto.object_name, "parent_object_id": dto.parent_object_id})
         return res.object_name
 
@@ -67,3 +67,12 @@ class MinioObjectRepository(ObjectRepository):
             data=obj.data,
             
         )
+    
+    def get_object_by_id(self, organization_id: str, object_id: str) -> bytes:
+        if not self.client.bucket_exists(organization_id):
+            raise OrganizationNotFound(organization_id)
+        try:
+            obj = self.client.get_object(organization_id, object_id)
+        except S3Error as e:
+            raise ObjectNotFound(organization_id, object_id)
+        return obj.data

@@ -7,9 +7,13 @@ from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
 from src.application.use_cases.upload_object import UploadObject
+from src.application.use_cases.answer import Answer
+from src.infrastructure.service.answer_service.gemma_answer_service import GemmaAnswerService
+
 
 INGEST_DOCUMENT = None
 UPLOAD_OBJECT = None
+ANSWER = None
 
 def get_ingest_document():
     global INGEST_DOCUMENT
@@ -37,3 +41,11 @@ def get_upload_object():
     UPLOAD_OBJECT = UploadObject(object_repo, organization_repo)
     return UPLOAD_OBJECT
 
+def get_answer_use_case():
+    global ANSWER
+    if ANSWER is not None:
+        return ANSWER
+    vector_repo = WeaviateVectorPageRepository(get_weaviate_client())
+    answer_use_case = Answer(vector_repo, GemmaAnswerService(), MinioObjectRepository(get_minio_client()))
+    ANSWER = answer_use_case
+    return answer_use_case

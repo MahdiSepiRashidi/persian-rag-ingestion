@@ -3,10 +3,10 @@ from ..service.ingestion_service import IngestionService
 from src.domain.value_object.document_status import DocumentStatus
 from src.domain.value_object.object_type import ObjectType
 from src.domain.entity.page import Page
-
+import uuid
 class Document(BaseDomainModel):
+    object_id: str =str(uuid.uuid4())
     organization_id: str
-    object_id: str
     object_name:str
     file_type: ObjectType
     data: bytes

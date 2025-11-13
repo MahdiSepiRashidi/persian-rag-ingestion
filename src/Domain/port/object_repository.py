@@ -26,3 +26,7 @@ class ObjectRepository(ABC):
     @abstractmethod
     def get_document(self, organization_id: str, object_id: str) -> Document:
         pass
+
+    @abstractmethod
+    def get_object_by_id(self, organization_id: str, object_id: str) -> bytes:
+        pass

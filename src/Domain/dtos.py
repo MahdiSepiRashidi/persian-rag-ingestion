@@ -6,7 +6,7 @@ from pydantic import Field
 import uuid
 
 class PersistObjectDTO(BaseDomainModel):
-    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    object_id: str 
     organization_id: str
     object_name: str
     data: bytes

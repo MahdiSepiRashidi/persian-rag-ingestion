@@ -10,7 +10,7 @@ PAGE_DEFINITION = {
     "description": "Extracted page with vector embedding",
     "properties": [
         wvc.config.Property(
-            name="internal_id",
+            name="object_id",
             data_type=wvc.config.DataType.TEXT,
             index_filterable=True
         ),
@@ -28,7 +28,7 @@ PAGE_DEFINITION = {
             data_type=wvc.config.DataType.INT
         ),
         wvc.config.Property(
-            name="file_type",
+            name="object_type",
             data_type=wvc.config.DataType.TEXT
         ),
         wvc.config.Property(
@@ -42,6 +42,10 @@ PAGE_DEFINITION = {
         source_properties=["summary"],
         vectorize_collection_name=False,
         wait_for_model=True
+    ),
+    "multi_tenancy_config": wvc.config.Configure.multi_tenancy(
+        enabled=True,
+        auto_tenant_creation=True
     )
 }
 

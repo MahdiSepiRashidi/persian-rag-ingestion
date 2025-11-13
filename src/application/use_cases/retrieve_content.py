@@ -7,4 +7,5 @@ class RetrieveContent:
         self.repo = repo
     
     def execute(self, organization_id: str,  query: str) -> List[Page]:
-        return self.repo.get_by_query(organization_id, query)
+        pages = self.repo.get_by_query(organization_id, query)
+        return pages

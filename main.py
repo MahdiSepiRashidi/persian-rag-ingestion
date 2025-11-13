@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from uvicorn import run
 import logging
 from src.presentation import upload
-from src.presentation import retrieve
+from src.presentation import answer
 from src.presentation import ingest
 import dotenv
 import logging
@@ -37,7 +37,7 @@ if __name__ == "__main__":
     ensure_schema(get_weaviate_client())
     app = FastAPI()
     app.include_router(upload.router)
-    app.include_router(retrieve.router)
+    app.include_router(answer.router)
     app.include_router(ingest.router)
 
 

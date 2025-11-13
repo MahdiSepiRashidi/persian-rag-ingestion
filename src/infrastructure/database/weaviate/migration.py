@@ -29,9 +29,9 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
                 raise
 
     # Warm up the vectorizer model (triggers download if missing)
-    if "Content" not in existing:
+    if "Page" not in existing:
         logging.info("Warming up text2vec-transformers model...")
         try:
-            client.collections.get("Content")
+            client.collections.get("Page")
         except Exception as e:
             logging.warning("Could not warm up model: %s", e)

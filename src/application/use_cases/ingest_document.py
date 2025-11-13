@@ -42,6 +42,7 @@ class IngestDocument:
 
         for page in page_list:
             persist_object_dto = PersistObjectDTO(
+                object_id=page.object_id,
                 organization_id=document.organization_id,
                 object_name=document.object_name + "_page_" + str(page.pagenum),
                 data=page.data,
@@ -61,15 +62,15 @@ class IngestDocument:
             raise DocumentIngestionFailed(document.object_id)
         
         for page in page_list:
-            self.vector_repo.create(page)
+            self.vector_repo.create(page, document.organization_id)
             page.status= PageStatus.VECTOR_PERSISTED
 
         if all(page.status == PageStatus.VECTOR_PERSISTED for page in page_list):
             document.status = DocumentStatus.OBJECT_PERSISTED
         else:
             for page in page_list:
-                self.vector_repo.delete(page.object_id)
-                self.object_repo.delete(document.organization_id, page.object_id)
+                self.vector_repo.delete(page.object_id, document.organization_id)
+                self.object_repo.delete(page.object_id, document.organization_id)
             raise DocumentIngestionFailed(document.object_id)
     
         return IngestObjectResponse(
