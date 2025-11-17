@@ -1,8 +1,0 @@
-ClassNameType
-module_files
-public_function_and_method_names
-_private_function_and_method_names
-variable_names
-public_property_names
-_private_property_name
-CONSTANT_NAMES

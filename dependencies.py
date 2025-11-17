@@ -49,3 +49,6 @@ def get_answer_use_case():
     answer_use_case = Answer(vector_repo, GemmaAnswerService(), MinioObjectRepository(get_minio_client()))
     ANSWER = answer_use_case
     return answer_use_case
+
+def get_vector_page_repository():
+    return WeaviateVectorPageRepository(get_weaviate_client())

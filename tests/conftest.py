@@ -60,7 +60,7 @@ def Doc():
         document_id="test",
         organization_id="test",
         object_id="test",
-        file_type="test",
+        object_type="test",
         file_url="test",
         page_count=1,
         content="This is a test document."

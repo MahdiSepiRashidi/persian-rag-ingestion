@@ -25,11 +25,13 @@ def set_logger():
 
     # Console handler
     console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+    console_handler.setFormatter(logging.Formatter(
+        '%(asctime)s - %(levelname)s - %(message)s'))
     root_logger.addHandler(console_handler)
 
     # Test
     logging.info("logger set successfully...")
+
 
 if __name__ == "__main__":
     dotenv.load_dotenv()
@@ -39,10 +41,6 @@ if __name__ == "__main__":
     app.include_router(upload.router)
     app.include_router(answer.router)
     app.include_router(ingest.router)
-
-
-
-
 
     try:
         run(app, host="0.0.0.0", port=8000)

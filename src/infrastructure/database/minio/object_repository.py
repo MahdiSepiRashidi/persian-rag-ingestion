@@ -63,8 +63,10 @@ class MinioObjectRepository(ObjectRepository):
             organization_id=organization_id,
             object_id=object_id,
             object_name=metadata["x-amz-meta-obj_name"],
-            file_type=metadata["content-type"].split("/")[-1],
+            object_type=metadata["content-type"].split("/")[-1],
             data=obj.data,
+            length = metadata["Content-Length"]
+
             
         )
     

@@ -8,11 +8,12 @@ class Document(BaseDomainModel):
     object_id: str =str(uuid.uuid4())
     organization_id: str
     object_name:str
-    file_type: ObjectType
+    object_type: ObjectType
     data: bytes
+    length: int
     status: DocumentStatus = DocumentStatus.BYTES_LOADED
 
     def ingest(self, ingestion_service: IngestionService) -> list[Page]:
-        return ingestion_service.ingest(self.data, self.file_type, self.object_id)
+        return ingestion_service.ingest(self.data, self.object_type, self.object_id)
 
     

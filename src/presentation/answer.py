@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Form, Depends
+from fastapi import APIRouter, Query, Depends
 from src.application.use_cases.answer import Answer
 from src.application.dtos import AnswerDTO
 from dependencies import get_answer_use_case
@@ -7,10 +7,10 @@ from src.application.dtos import AnswerResponse
 
 router = APIRouter()
 
-@router.post("/answer", response_model=AnswerResponse)
+@router.get("/answer", response_model=AnswerResponse)
 async def answer(
-    organization_id: str = Form(...),
-    query: str = Form(...),
+    organization_id: str = Query(...),
+    query: str = Query(...),
     answer: Answer = Depends(get_answer_use_case)
 ):
 

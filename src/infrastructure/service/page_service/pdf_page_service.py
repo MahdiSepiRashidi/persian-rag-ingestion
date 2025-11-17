@@ -7,14 +7,17 @@ from io import BytesIO
 from PyPDF2 import PdfReader, PdfWriter
 from google import genai
 import os
-from pprint import pprint
+import time
+
 class PdfPageService(PageService):
     def __init__(self):
+        super().__init__()
         self.genai_client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
         self.genai_prompt = """You are an expert summarizer of pdf page. Your task is to summarize the page 
         the page is in farsi so focus to understand them accurately.
         The output should be in farsi. try to mention each section of page such as paragraphs, tables, images and charts contents in brief
         """
+
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         bytesio_file = BytesIO(file_bytes)
         logging.info("document loaded successfully")
@@ -26,7 +29,7 @@ class PdfPageService(PageService):
         page_list: List[Page] = []
         for i, page_obj in enumerate(reader.pages):
             writer = PdfWriter()
-            writer.add_page(page_obj)  # use add_page() per current API
+            writer.add_page(page_obj)
             buffer = BytesIO()
             writer.write(buffer)
             page_bytes = buffer.getvalue()
@@ -41,21 +44,31 @@ class PdfPageService(PageService):
 
         logging.info(f"{len(page_list)} pages extracted from document {document_id}")
         return page_list
-    def summarize(self, page: Page) -> Page:
-        my_file = BytesIO(page.data)
-        my_file = self.genai_client.files.upload(
-            file=my_file,
-            config={"mime_type": "application/pdf"}  # adjust MIME type appropriately
-        )
 
-        response = self.genai_client.models.generate_content(
-            model="gemma-3-27b-it",
-            contents=[
-                my_file,
-                self.genai_prompt
-            ],
-        )
+    def _summarize(self, page: Page, retries: int = 3, backoff: float = 1.0) -> Page:
+        """Summarize a page with retry logic for API calls."""
+        for attempt in range(1, retries + 1):
+            try:
+                my_file = BytesIO(page.data)
+                my_file = self.genai_client.files.upload(
+                    file=my_file,
+                    config={"mime_type": "application/pdf"}
+                )
 
-        resp = response.text.replace("\u200c", " ")
-        page.summary = resp
-        return page
+                response = self.genai_client.models.generate_content(
+                    model="gemma-3-27b-it",
+                    contents=[my_file, self.genai_prompt],
+                )
+
+                resp = response.text.replace("\u200c", " ")
+                page.summary = resp
+                return page
+
+            except Exception as e:
+                logging.warning(f"Attempt {attempt} failed with error: {e}")
+                if attempt == retries:
+                    logging.error(f"All {retries} attempts failed for page {page.pagenum}")
+                    raise
+                sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
+                logging.info(f"Retrying in {sleep_time:.1f} seconds...")
+                time.sleep(sleep_time)

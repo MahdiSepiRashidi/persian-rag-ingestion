@@ -3,7 +3,7 @@ from src.domain.port.organization_repository import OrganizationRepository
 from src.application.dtos import UploadObjectDTO
 from src.domain.dtos import PersistObjectDTO
 from src.application.dtos import UploadObjectResponse
-import uuid
+from src.domain.entity.document import Document
 
 class UploadObject:
     def __init__(self, 
@@ -13,7 +13,8 @@ class UploadObject:
         self.organization_repo = organization_repo
 
     def upload(self, upload_dto: UploadObjectDTO) -> UploadObjectResponse:
-        persist_object_dto = PersistObjectDTO(**upload_dto.model_dump())
+        document = Document(**upload_dto.model_dump())
+        persist_object_dto = PersistObjectDTO(**document.model_dump())
         self.organization_repo.add_organization(persist_object_dto.organization_id)
         object_id = self.object_repo.create(persist_object_dto)
         presigned_url = self.object_repo.get_presigned_url(persist_object_dto.organization_id, object_id)

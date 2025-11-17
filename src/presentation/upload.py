@@ -30,7 +30,7 @@ async def upload_document(
         object_type=ObjectType(object_type),
         length=object_size
     )
-    logging.debug(f"PRESENTATION: document fetched for persisting through api successfully:\n {pprint(upload_dto.model_dump(exclude={"file_bytes"}))}\n")
+    logging.debug(f"PRESENTATION: document fetched for persisting through api successfully:\n {pprint(upload_dto.model_dump(exclude={"data"}))}\n")
 
     # 3. Execute use case
     

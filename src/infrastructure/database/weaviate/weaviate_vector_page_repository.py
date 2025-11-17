@@ -38,7 +38,7 @@ class WeaviateVectorPageRepository(VectorRepository):
 
     def get_by_query(self, organization_id: str, query: str) -> List[Page]:
         tenant_col = self._get_tenant_collection(organization_id)
-        result = tenant_col.query.near_text(query=query, limit=1).objects
+        result = tenant_col.query.near_text(query=query, limit=3).objects
         page_list = []
         for page in result:
             page_list.append(Page(object_id=str(page.uuid),summary=page.properties["summary"], data=None
