@@ -2,7 +2,7 @@ from src.domain.port.vector_repository import VectorRepository
 from src.domain.entity.page import Page
 from weaviate import WeaviateClient
 from typing import List
-
+from weaviate.classes.query import Rerank
 
 class WeaviateVectorPageRepository(VectorRepository):
     def __init__(self, client: WeaviateClient, collection_name: str = "Page"):
@@ -38,7 +38,9 @@ class WeaviateVectorPageRepository(VectorRepository):
 
     def get_by_query(self, organization_id: str, query: str) -> List[Page]:
         tenant_col = self._get_tenant_collection(organization_id)
-        result = tenant_col.query.near_text(query=query, limit=3).objects
+        result = tenant_col.query.near_text(query=query, limit=25,
+        rerank=Rerank(
+        prop="summary", query=query)).objects
         page_list = []
         for page in result:
             page_list.append(Page(object_id=str(page.uuid),summary=page.properties["summary"], data=None

@@ -46,9 +46,10 @@ def run_evaluation():
         
         # Extract retrieved IDs
         retrieved_ids = [page.object_id for page in page_list]
+
         
         # Check for Hit
-        is_hit = expected_page_id in retrieved_ids
+        is_hit = expected_page_id in retrieved_ids[0:3]
         
         if is_hit:
             hits += 1
@@ -63,6 +64,8 @@ def run_evaluation():
             "num_retrieved": len(retrieved_ids),
             "latency_seconds": round(latency, 4)
         })
+        if total == 10:
+            time.sleep(60)
 
     # 4. Final Calculations
     hit_rate = (hits / total) * 100 if total > 0 else 0

@@ -35,6 +35,7 @@ PAGE_DEFINITION = {
             name="created_at",
             data_type=wvc.config.DataType.DATE
         ),
+        
     ],
     "vector_config": wvc.config.Configure.Vectors.text2vec_huggingface(
         name="miniLM",
@@ -46,7 +47,8 @@ PAGE_DEFINITION = {
     "multi_tenancy_config": wvc.config.Configure.multi_tenancy(
         enabled=True,
         auto_tenant_creation=True
-    )
+    ),
+    "reranker_config": wvc.config.Configure.Reranker.cohere(model="rerank-multilingual-v3.0")
 }
 
 # =============================================================
