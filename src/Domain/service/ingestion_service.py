@@ -22,39 +22,37 @@ class IngestionService:
         # 2. Parallel Summarization
         processed_pages = []
         
-        # Use ThreadPoolExecutor for I/O-bound tasks (like API calls)
-        # For CPU-bound tasks, switch this to:
-        # concurrent.futures.ProcessPoolExecutor()
         with concurrent.futures.ThreadPoolExecutor() as executor:
-            
-            # Submit all summarization tasks to the pool
-            # We create a list of 'Future' objects
-            futures = [executor.submit(page_service.summarize, page) for page in pages]
+            futures = [executor.submit(page_service.ocr, page) for page in pages]
             
             # Process results as they are completed
             for future in concurrent.futures.as_completed(futures):
                 try:
                     # Get the result from the completed future.
                     # If the task raised an exception, .result() will re-raise it here.
-                    summarized_page = future.result()
+                    ocred_page = future.result()
                     
-                    if summarized_page.summary:
-                        summarized_page.status = PageStatus.SUMMARY_CREATED
-                        processed_pages.append(summarized_page)
+                    if ocred_page.text:
+                        ocred_page.status = PageStatus.TEXT_CREATED
+                        processed_pages.append(ocred_page)
                     else:
-                        # If summarization "succeeded" but returned no summary,
-                        # raise the specific exception as per original logic.
-                        raise PageSummarizationFailed(summarized_page.object_id)
+                        raise PageSummarizationFailed(ocred_page.object_id)
                 
                 except Exception as e:
-                    # This block catches exceptions from:
-                    # 1. The summarize() task itself (e.g., API error)
-                    # 2. The PageSummarizationFailed we just raised above
-                    
-                    # We will cancel all other pending tasks and re-raise.
-                    # This preserves your original "fail-fast" behavior.
                     executor.shutdown(wait=False, cancel_futures=True)
-                    raise e # Re-raise the exception to stop ingestion
+                    raise e
+        
+        processed_pages = self.add_overlap(processed_pages)
 
         # 3. Return the new list of processed pages
         return processed_pages
+    
+    def add_overlap(self, pages: List[Page]) -> List[Page]:
+        for i, page in enumerate(pages):
+            if i == 0:
+                page.text = page.text + pages[i+1].text[:100]
+            elif i == len(pages) - 1:
+                page.text = pages[i-1].text[-100:] + page.text
+            else:
+                page.text = pages[i-1].text[-100:] + page.text + pages[i+1].text[:100]
+        return pages

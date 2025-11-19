@@ -7,9 +7,9 @@ from src.infrastructure.database.weaviate.weaviate_vector_page_repository import
 @pytest.fixture(scope="module")
 def sample_contents():
     return [
-        Page(document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
-        Page(document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
-        Page(document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, object_type=ObjectType.PDF, data=None, created_at=datetime.now())
+        Page(document_id='doc1', summary='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.',text='این یک متن نمونه درباره هوش مصنوعی است که به بررسی تکنولوژی‌های نوین می‌پردازد.', pagenum=1, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
+        Page(document_id='doc2', summary='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.',text='این متن درباره تاریخچه ایران و فرهنگ غنی آن در طول قرن‌ها می‌باشد.', pagenum=2, object_type=ObjectType.PDF, data=None, created_at=datetime.now()),
+        Page(document_id='doc3', summary='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.',text='این متن به بررسی تغییرات اقلیمی و تاثیرات آن بر محیط زیست می‌پردازد.', pagenum=3, object_type=ObjectType.PDF, data=None, created_at=datetime.now())
     ]
 
 

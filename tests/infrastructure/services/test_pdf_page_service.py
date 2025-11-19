@@ -20,3 +20,10 @@ def test_pdf_page_summarizer_service(pdf_page: Page):
     with open("tests/static/output/pdf_summary.txt", "w", encoding="utf-8") as f:
         f.write(page.summary)
     assert page.summary is not None
+
+def test_pdf_page_ocr_service(pdf_page: Page):
+    pdf_page_service = PdfPageService()
+    page = pdf_page_service.ocr(pdf_page)
+    with open("tests/static/output/pdf_text.txt", "w", encoding="utf-8") as f:
+        f.write(page.text)
+    assert page.text is not None

@@ -11,6 +11,7 @@ class Page(BaseDomainModel):
     object_type: ObjectType
     data: bytes | None
     summary: str = None
+    text: str = None
     status: PageStatus = Field(default_factory=lambda: PageStatus.BYTES_LOADED)
     created_at: datetime = Field(default_factory=datetime.now)
 

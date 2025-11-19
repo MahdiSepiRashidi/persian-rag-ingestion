@@ -35,7 +35,7 @@ class IngestDocument:
 
         logging.debug(f"Document {document.object_id} fetched:\n{pprint(document.model_dump(exclude="data"))}\n")
         page_list = document.ingest(self.ingestion_service)
-        if all(page.status == PageStatus.SUMMARY_CREATED for page in page_list):
+        if all(page.status == PageStatus.TEXT_CREATED for page in page_list):
             document.status = DocumentStatus.INGESTED
         else: 
             raise DocumentIngestionFailed(document.object_id)

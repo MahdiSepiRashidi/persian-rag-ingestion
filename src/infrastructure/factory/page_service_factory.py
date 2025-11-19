@@ -9,7 +9,7 @@ from src.infrastructure.service.page_service.image_page_service import ImagePage
 PDF_PAGE_SERVICE = None
 DOCX_PAGE_SERVICE = None
 IMAGE_PAGE_SERVICE = None
-class PageExtractorFactoryImpl(PageServiceFactory):
+class PageServiceFactoryImpl(PageServiceFactory):
     def create(self, file_type: ObjectType) -> PageService:
         global PDF_PAGE_SERVICE
         global DOCX_PAGE_SERVICE

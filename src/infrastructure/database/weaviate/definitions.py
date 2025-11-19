@@ -40,7 +40,7 @@ PAGE_DEFINITION = {
     "vector_config": wvc.config.Configure.Vectors.text2vec_huggingface(
         name="miniLM",
         model="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
-        source_properties=["summary"],
+        source_properties=["text"],
         vectorize_collection_name=False,
         wait_for_model=True
     ),

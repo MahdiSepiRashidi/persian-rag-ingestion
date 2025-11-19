@@ -17,6 +17,19 @@ class PdfPageService(PageService):
         the page is in farsi so focus to understand them accurately.
         The output should be in farsi. try to mention each section of page such as paragraphs, tables, images and charts contents in brief
         """
+        self.ocr_prompt = """You are an expert ocr reader of pdf page. Your task is to read the page 
+        the page is in farsi so focus to understand them accurately.
+        The output should be in farsi.
+        The output should be something like this:
+        این پاراگراف اول است
+        این پاراگراف دوم است
+        جدول اول
+        توضیح عکس اول
+        کپشن عکس اول
+        جدول دوم
+        توضیح عکس دوم
+        کپشن عکس دوم
+        """
 
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         bytesio_file = BytesIO(file_bytes)
@@ -72,3 +85,35 @@ class PdfPageService(PageService):
                 sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
                 logging.info(f"Retrying in {sleep_time:.1f} seconds...")
                 time.sleep(sleep_time)
+        
+    def ocr(self, page: Page, retries: int = 3, backoff: float = 1.0) -> Page:
+        """Summarize a page with retry logic for API calls."""
+        self.acquire()
+        for attempt in range(1, retries + 1):
+            try:
+                my_file = BytesIO(page.data)
+                my_file = self.genai_client.files.upload(
+                    file=my_file,
+                    config={"mime_type": "application/pdf"}
+                )
+
+                response = self.genai_client.models.generate_content(
+                    model="gemma-3-27b-it",
+                    contents=[my_file, self.ocr_prompt],
+                )
+
+                resp = response.text.replace("\u200c", " ")
+                page.text = resp
+                logging.info("got results from google!")
+                return page
+
+            except Exception as e:
+                logging.warning(f"Attempt {attempt} failed with error: {e}")
+                if attempt == retries:
+                    logging.error(f"All {retries} attempts failed for page {page.pagenum}")
+                    raise
+                sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
+                logging.info(f"Retrying in {sleep_time:.1f} seconds...")
+                time.sleep(sleep_time)
+
+        

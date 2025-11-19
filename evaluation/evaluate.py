@@ -49,7 +49,7 @@ def run_evaluation():
 
         
         # Check for Hit
-        is_hit = expected_page_id in retrieved_ids[0:3]
+        is_hit = expected_page_id in retrieved_ids[:3]
         
         if is_hit:
             hits += 1
@@ -64,7 +64,7 @@ def run_evaluation():
             "num_retrieved": len(retrieved_ids),
             "latency_seconds": round(latency, 4)
         })
-        if total == 10:
+        if total % 5 == 0:
             time.sleep(60)
 
     # 4. Final Calculations

@@ -14,10 +14,11 @@ def test_organization_repository(minio_organization_repository: MinioOrganizatio
     # Create organization
     repo.add_organization(organization_id)
     bucket_list = repo.get_all()
+    count_orgs = len(bucket_list)
 
     assert bucket_list is not None
-    assert bucket_list[0].name == organization_id
+    assert organization_id in [bucket.name for bucket in bucket_list]
 
     repo.delete_organization(organization_id)
     bucket_list = repo.get_all()
-    assert len(bucket_list) ==0
+    assert len(bucket_list) == count_orgs - 1

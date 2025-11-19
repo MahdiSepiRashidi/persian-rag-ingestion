@@ -10,7 +10,7 @@ import dotenv
 import logging
 from src.infrastructure.database.weaviate.migration import ensure_schema
 from src.infrastructure.database.weaviate.client import get_weaviate_client
-
+from dependencies import get_ingest_document, get_upload_object, get_answer_use_case
 
 def set_logger():
 
@@ -37,6 +37,10 @@ if __name__ == "__main__":
     dotenv.load_dotenv()
     set_logger()
     ensure_schema(get_weaviate_client())
+    get_ingest_document()
+    get_upload_object()
+    get_answer_use_case()
+
     app = FastAPI()
     app.include_router(upload.router)
     app.include_router(answer.router)

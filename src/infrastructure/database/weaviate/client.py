@@ -32,12 +32,7 @@ def get_weaviate_client() -> WeaviateClient:
         try:
             if client.is_ready():
                 log.info("Weaviate is ready!")
-                coll = client.collections.get("Page")
-                coll.config.update(
-                    reranker_config=Reconfigure.Reranker.cohere(
-                            model="rerank-multilingual-v3.0"  # or whichever model you want
-                        )
-                    )
+                WEAVIATE_CLIENT = client
                 return client
         except Exception as e:
             log.debug("Weaviate not ready yet: %s", e)

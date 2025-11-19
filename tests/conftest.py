@@ -68,7 +68,7 @@ def Doc():
     return document
 @pytest.fixture(scope="session")
 def pdf_page():
-    with open("tests\static\pdf_page_example.pdf", "rb") as f:
+    with open("tests\static\output\pdf_page_2.pdf", "rb") as f:
         page_bytes = f.read()
     page = Page(
         document_id="test",
@@ -94,9 +94,11 @@ def persist_object_dto():
         data = f.read()
     length = len(data)
     return PersistObjectDTO(
+        object_id="test",
         organization_id="test",
         object_name="test",
         data=data,
         object_type=ObjectType.PDF.value,
-        length=length
+        length=length,
+        parent_id="test2"
     )
