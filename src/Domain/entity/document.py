@@ -4,8 +4,9 @@ from src.domain.value_object.document_status import DocumentStatus
 from src.domain.value_object.object_type import ObjectType
 from src.domain.entity.page import Page
 import uuid
+from pydantic import Field
 class Document(BaseDomainModel):
-    object_id: str =str(uuid.uuid4())
+    object_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     organization_id: str
     object_name:str
     object_type: ObjectType

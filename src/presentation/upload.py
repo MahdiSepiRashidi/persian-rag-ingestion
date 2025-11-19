@@ -20,7 +20,7 @@ async def upload_document(
     # 1. Read file bytes
     file_bytes = await file.read()
     object_name = file.filename or "unknown"
-    object_type = file.content_type.split("/")[-1]
+    object_type = file.content_type
     object_size = file.size
     # 2. Build DTO
     upload_dto = UploadObjectDTO(

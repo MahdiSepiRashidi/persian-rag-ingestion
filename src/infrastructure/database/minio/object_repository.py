@@ -20,8 +20,8 @@ class MinioObjectRepository(ObjectRepository):
         if not self.client.bucket_exists(dto.organization_id):
             raise OrganizationNotFound(dto.organization_id)
         binary_io_data = io.BytesIO(dto.data)
-        res = self.client.put_object(dto.organization_id, dto.object_id, binary_io_data, dto.length, content_type="application/" +
-                                     dto.object_type, metadata={"obj_name": dto.object_name, "parent_object_id": dto.parent_object_id})
+        res = self.client.put_object(dto.organization_id, dto.object_id, binary_io_data, dto.length, content_type=dto.object_type,
+                                     metadata={"obj_name": dto.object_name, "parent_object_id": dto.parent_object_id})
         return res.object_name
 
     def create_all(self, organization_id: str, object_list: List[Page]) -> List[str]:
