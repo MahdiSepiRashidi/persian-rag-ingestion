@@ -6,6 +6,7 @@ from minio import Minio
 from minio.error import S3Error
 from src.domain.exception import OrganizationNotFound, ObjectNotFound
 from src.domain.entity.page import Page
+from src.domain.value_object.object_type import ObjectType
 from src.domain.value_object.page_status import PageStatus
 from src.domain.dtos import PersistObjectDTO
 from src.domain.entity.document import Document
@@ -63,7 +64,7 @@ class MinioObjectRepository(ObjectRepository):
             organization_id=organization_id,
             object_id=object_id,
             object_name=metadata["x-amz-meta-obj_name"],
-            object_type=metadata["content-type"].split("/")[-1],
+            object_type=ObjectType(metadata["content-type"]),
             data=obj.data,
             length = metadata["Content-Length"]
 

@@ -86,9 +86,8 @@ class PdfPageService(PageService):
                 logging.info(f"Retrying in {sleep_time:.1f} seconds...")
                 time.sleep(sleep_time)
         
-    def ocr(self, page: Page, retries: int = 3, backoff: float = 1.0) -> Page:
+    def _ocr(self, page: Page, retries: int = 3, backoff: float = 1.0) -> Page:
         """Summarize a page with retry logic for API calls."""
-        self.acquire()
         for attempt in range(1, retries + 1):
             try:
                 my_file = BytesIO(page.data)

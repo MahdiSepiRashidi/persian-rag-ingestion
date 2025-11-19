@@ -24,6 +24,14 @@ class PageService:
     def summarize(self, page):
         self.acquire()
         return self._summarize(page)
+    
+    @abstractmethod
+    def _ocr(self, page: Page) -> Page:
+        pass
+
+    def ocr(self, page):
+        self.acquire()
+        return self._ocr(page)
 
     def _refill_tokens(self):
         while True:

@@ -4,10 +4,12 @@ from typing import List
 import tempfile
 import subprocess
 from pathlib import Path
-from src.infrastructure.utils.file_loader import load_bytes
 from .pdf_page_service import PdfPageService
 # load document
 class DocxPageService(PageService):
+    def __init__(self):
+        super().__init__()
+        self.pdf_page_service = PdfPageService()
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         soffice_path = r"C:\Program Files\LibreOffice\program\soffice.exe"
         with tempfile.NamedTemporaryFile(delete=False, suffix=".docx") as tmp_docx:
@@ -30,9 +32,11 @@ class DocxPageService(PageService):
 
         pdf_file_bytes = open(pdf_path, "rb").read()
         # Step 4: Convert PDF → PNG images
-        pdf_page_extractor = PdfPageService()
-        pages = pdf_page_extractor.extract(pdf_file_bytes, document_id)
+        pages = self.pdf_page_service.extract(pdf_file_bytes, document_id)
         return pages
 
-    def summarize(self, page: Page) -> Page:
-        pass
+    def _summarize(self, page: Page) -> Page:
+        return self.pdf_page_service._summarize(page)
+    
+    def _ocr(self, page: Page) -> Page:
+        return self.pdf_page_service._ocr(page)

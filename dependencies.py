@@ -21,8 +21,8 @@ def get_ingest_document():
     global INGEST_DOCUMENT
     if INGEST_DOCUMENT is not None:
         return INGEST_DOCUMENT
-    page_extractor_factory = PageServiceFactoryImpl()
-    ingestion_service = IngestionService(page_extractor_factory)
+    page_service_factory = PageServiceFactoryImpl()
+    ingestion_service = IngestionService(page_service_factory)
     object_repo = get_object_repository()
     vector_repo = get_vector_page_repository()
     organization_repo = get_organization_repository()
