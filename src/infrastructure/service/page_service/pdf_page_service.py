@@ -17,18 +17,41 @@ class PdfPageService(PageService):
         the page is in farsi so focus to understand them accurately.
         The output should be in farsi. try to mention each section of page such as paragraphs, tables, images and charts contents in brief
         """
-        self.ocr_prompt = """You are an expert ocr reader of pdf page. Your task is to read the page 
-        the page is in farsi so focus to understand them accurately.
-        The output should be in farsi.
-        The output should be something like this:
-        این پاراگراف اول است
-        این پاراگراف دوم است
-        جدول اول
-        توضیح عکس اول
-        کپشن عکس اول
-        جدول دوم
-        توضیح عکس دوم
-        کپشن عکس دوم
+        self.ocr_prompt ="""
+        ### IMPORTANT INSTRUCTIONS:
+        Analyze the pdf page and provide a detailed description in farsi, following the structured steps below.
+        Include all requested information clearly and comprehensively.
+        ### GUIDELINES:
+        1. Title:
+            - Identify and transcribe the main title of the page as it appears.
+            - Ensure accuracy.
+            - If no title is present, skip this section without including any message.
+        2. Subtitle:
+            - If present, transcribe subtitles or secondary headings.
+            - If multiple subtitles are found, list them in order of prominence.
+            - If no subtitles exist, skip this step without including any message.
+        3. Bullet Points:
+            ...
+        4. Architecture or Diagrams: 
+            ...
+        5. Text Content:
+            ...
+        6. Visual Elements:
+            ...
+        7. Mathematical or Technical Content:
+            ...
+        8. Data Accuracy:
+            ...
+        9. Summary:
+            ...
+        ### IMPORTANT INSTRUCTIONS
+        Respond in Farsi, preserving any English words as they appear in the page.
+        Do not translate English terms, but adapt contextual phrases into natural Farsi where needed.
+        ...
+        ### OUTPUT FORMAT:
+        You must write a paragraph containing all the sections you found in the page and its content.
+        It must be fluid and comprehensible.
+        ...
         """
 
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:

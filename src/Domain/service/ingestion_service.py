@@ -48,6 +48,8 @@ class IngestionService:
         return processed_pages
     
     def add_overlap(self, pages: List[Page]) -> List[Page]:
+        if len(pages) < 2:
+            return pages
         for i, page in enumerate(pages):
             if i == 0:
                 page.text = page.text + pages[i+1].text[:100]
