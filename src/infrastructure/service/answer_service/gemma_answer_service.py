@@ -7,8 +7,8 @@ from io import BytesIO
 from PyPDF2 import PdfReader, PdfWriter  # pip install PyPDF2
 import tempfile
 from src.application.dtos import AnswerResponse
-
-
+from src.domain.value_object.object_type import ObjectType
+import pandas as pd
 class GemmaAnswerService(AnswerService):
     def __init__(self):
         self.genai_client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
@@ -32,19 +32,31 @@ class GemmaAnswerService(AnswerService):
         return tmp_file_path
     def get_answer(self, pages: List[Page], query: str) -> AnswerResponse:
         # Combine all page.data into one single PDF
-        combined_pdf = self._combine_pages_to_pdf_and_upload(pages)
+        #combined_pdf = self._combine_pages_to_pdf_and_upload(pages)
         # Upload combined PDF file
-        uploaded_file = self.genai_client.files.upload(
-            file=combined_pdf,
-            config={
-                "mime_type": "application/pdf"
-            }
-        )
+        uploaded_files = []
+        for page in pages:
+            if page.object_type == ObjectType.EXCEL:
+                page.object_type=ObjectType.CSV
+                my_file = BytesIO(page.data)
+                df = pd.read_excel(my_file)
+                csv_buffer = BytesIO()
+                df.to_csv(csv_buffer, index=False, encoding="utf-8-sig")
+                page.data = csv_buffer.getvalue()
+                
+            uploaded_files.append(self.genai_client.files.upload(
+                file=BytesIO(page.data),
+                config={
+                    "mime_type": page.object_type
+                }
+        ))
+        
+        
 
         response = self.genai_client.models.generate_content(
             model="gemma-3-27b-it",
             contents=[
-                uploaded_file,
+                uploaded_files,
                 self.genai_prompt.format(question=query)
             ],
         )

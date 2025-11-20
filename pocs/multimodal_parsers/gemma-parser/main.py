@@ -4,6 +4,7 @@ import os
 import json
 import re
 
+
 dotenv.load_dotenv()
 client = genai.Client(api_key=os.getenv("GOOGLE_API_KEY"))
 

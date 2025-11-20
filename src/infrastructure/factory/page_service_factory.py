@@ -5,15 +5,18 @@ from src.infrastructure.service.page_service.pdf_page_service import PdfPageServ
 
 from src.infrastructure.service.page_service.docx_page_service import DocxPageService
 from src.infrastructure.service.page_service.image_page_service import ImagePageService
+from src.infrastructure.service.page_service.excel_page_service import ExcelPageService
 
 PDF_PAGE_SERVICE = None
 DOCX_PAGE_SERVICE = None
 IMAGE_PAGE_SERVICE = None
+EXCEL_PAGE_SERVICE = None
 class PageServiceFactoryImpl(PageServiceFactory):
     def create(self, file_type: ObjectType) -> PageService:
         global PDF_PAGE_SERVICE
         global DOCX_PAGE_SERVICE
         global IMAGE_PAGE_SERVICE
+        global EXCEL_PAGE_SERVICE
         if file_type == ObjectType.PDF:
             if PDF_PAGE_SERVICE is None:
                 PDF_PAGE_SERVICE = PdfPageService()
@@ -26,5 +29,9 @@ class PageServiceFactoryImpl(PageServiceFactory):
             if IMAGE_PAGE_SERVICE is None:
                 IMAGE_PAGE_SERVICE = ImagePageService()
             return IMAGE_PAGE_SERVICE
+        elif file_type == ObjectType.EXCEL:
+            if EXCEL_PAGE_SERVICE is None:
+                EXCEL_PAGE_SERVICE = ExcelPageService()
+            return EXCEL_PAGE_SERVICE
         else:
             raise ValueError(f"Unsupported file type: {file_type}")

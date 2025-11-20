@@ -126,6 +126,7 @@ class PdfPageService(PageService):
 
                 resp = response.text.replace("\u200c", " ")
                 page.text = resp
+                self.genai_client.files.delete(my_file)
                 logging.info("got results from google!")
                 return page
 
