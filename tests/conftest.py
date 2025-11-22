@@ -4,7 +4,7 @@ from src.domain.value_object.object_type import ObjectType
 import pytest
 from weaviate import WeaviateClient
 from src.infrastructure.database.weaviate.client import get_weaviate_client
-from src.domain.entity.document import Document
+from src.domain.entity.object import Object
 from src.domain.entity.page import Page
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION
@@ -12,7 +12,7 @@ from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION
 from src.infrastructure.database.weaviate.weaviate_vector_page_repository import WeaviateVectorPageRepository
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
 from src.infrastructure.database.minio.object_repository import MinioObjectRepository
-from src.domain.dtos import PersistObjectDTO
+from src.domain.dtos import Object
 @pytest.fixture(scope="session")
 def weaviate_client():
     """
@@ -56,7 +56,7 @@ def minio_object_repository(minio_client):
 
 @pytest.fixture(scope="session")
 def Doc():
-    document = Document(
+    document = Object(
         document_id="test",
         organization_id="test",
         object_id="test",
@@ -93,7 +93,7 @@ def persist_object_dto():
     with open("tests\static\pdf_page_example.pdf", "rb") as f:
         data = f.read()
     length = len(data)
-    return PersistObjectDTO(
+    return Object(
         object_id="test",
         organization_id="test",
         object_name="test",

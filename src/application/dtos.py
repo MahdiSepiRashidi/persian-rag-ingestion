@@ -1,22 +1,17 @@
 from src.domain.base_domain_model import BaseDomainModel
-from src.domain.value_object.object_type import ObjectType
-from pydantic import Field
 from typing import List
 
-class UploadObjectDTO(BaseDomainModel):
-
-    organization_id: str
-    object_name: str
-    data: bytes
-    object_type: ObjectType
-    length: int
-
-class UploadObjectResponse(BaseDomainModel):
+class PostObjectResponse(BaseDomainModel):
     status: str
     object_id: str
     organization_id: str
     presigned_url: str
     object_name: str
+
+class DeleteObjectResponse(BaseDomainModel):
+    status: str
+    object_id: str
+    organization_id: str
 
 class IngestObjectDTO(BaseDomainModel):
     organization_id: str
@@ -35,3 +30,4 @@ class AnswerResponse(BaseDomainModel):
     status: str
     answer: str
     page_list: List[str]
+

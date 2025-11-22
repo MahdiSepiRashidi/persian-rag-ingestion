@@ -1,17 +1,17 @@
 from abc import ABC, abstractmethod
-from ..entity.document import Document
+from ..entity.document import Object
 
 class DocumentRepository(ABC):
     @abstractmethod
-    def create(self, document: Document) -> None:
+    def create(self, document: Object) -> None:
         pass
 
     @abstractmethod
-    def get_by_id(self, document_id: str) -> Document:
+    def get_by_id(self, document_id: str) -> Object:
         pass
 
     @abstractmethod
-    def update(self, document: Document) -> None:
+    def update(self, document: Object) -> None:
         pass
 
     @abstractmethod

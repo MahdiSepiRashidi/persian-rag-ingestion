@@ -6,13 +6,15 @@ from src.infrastructure.database.weaviate.weaviate_vector_page_repository import
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
-from src.application.use_cases.upload_object import UploadObject
 from src.application.use_cases.answer import Answer
+from src.application.use_cases.post_object import PostObject
+from src.application.use_cases.delete_object import DeleteObject
 from src.infrastructure.service.answer_service.gemma_answer_service import GemmaAnswerService
 import logging
 
 INGEST_DOCUMENT = None
-UPLOAD_OBJECT = None
+POST_OBJECT = None
+DELETE_OBJECT = None
 ANSWER = None
 VECTOR_PAGE_REPOSITORY = None
 OBJECT_REPOSITORY = None
@@ -35,15 +37,15 @@ def get_ingest_document():
     logging.info("Ingest_document use case created...")
     return INGEST_DOCUMENT
 
-def get_upload_object():
-    global UPLOAD_OBJECT
-    if UPLOAD_OBJECT is not None:
-        return UPLOAD_OBJECT
+def get_post_object():
+    global POST_OBJECT
+    if POST_OBJECT is not None:
+        return POST_OBJECT
     object_repo = get_object_repository()
     organization_repo = get_organization_repository()
-    UPLOAD_OBJECT = UploadObject(object_repo, organization_repo)
+    POST_OBJECT = PostObject(object_repo, organization_repo)
     logging.info("Upload_object use case created...")
-    return UPLOAD_OBJECT
+    return POST_OBJECT
 
 def get_answer_use_case():
     global ANSWER
@@ -78,5 +80,16 @@ def get_organization_repository():
     ORGANIZATION_REPOSITORY = MinioOrganizationRepository(get_minio_client())
     logging.info("Organization_repository created...")
     return ORGANIZATION_REPOSITORY
+
+def get_delete_object():
+    global DELETE_OBJECT
+    if DELETE_OBJECT is not None:
+        return DELETE_OBJECT
+    object_repo = get_object_repository()
+    organization_repo = get_organization_repository()
+    vector_repo = get_vector_page_repository()
+    DELETE_OBJECT = DeleteObject(object_repo, organization_repo, vector_repo)
+    logging.info("Delete_object use case created...")
+    return DELETE_OBJECT
 
 

@@ -3,14 +3,14 @@ import os
 from fastapi import FastAPI
 from uvicorn import run
 import logging
-from src.presentation import upload
+from src.presentation import object
 from src.presentation import answer
 from src.presentation import ingest
 import dotenv
 import logging
 from src.infrastructure.database.weaviate.migration import ensure_schema
 from src.infrastructure.database.weaviate.client import get_weaviate_client
-from dependencies import get_ingest_document, get_upload_object, get_answer_use_case
+from dependencies import get_ingest_document, get_post_object, get_answer_use_case
 
 def set_logger():
 
@@ -38,11 +38,11 @@ if __name__ == "__main__":
     set_logger()
     ensure_schema(get_weaviate_client())
     get_ingest_document()
-    get_upload_object()
+    get_post_object()
     get_answer_use_case()
 
     app = FastAPI()
-    app.include_router(upload.router)
+    app.include_router(object.router)
     app.include_router(answer.router)
     app.include_router(ingest.router)
 

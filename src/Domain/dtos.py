@@ -5,7 +5,7 @@ from src.domain.value_object.object_type import ObjectType
 from pydantic import Field
 import uuid
 
-class PersistObjectDTO(BaseDomainModel):
+class Object(BaseDomainModel):
     object_id: str 
     organization_id: str
     object_name: str

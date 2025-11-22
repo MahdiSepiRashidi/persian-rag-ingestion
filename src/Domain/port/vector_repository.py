@@ -19,6 +19,10 @@ class VectorRepository(ABC):
     def delete(self, page_id: str, organization_id: str) -> None:
         pass
 
+    @abstractmethod
+    def delete_by_parent_id(self, parent_id:str, organization_id:str):
+        pass
+    
     def create_all(self, page_list: List[Page], organization_id: str):
         for c in page_list:
             self.create(c, organization_id)

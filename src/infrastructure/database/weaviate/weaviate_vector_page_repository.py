@@ -1,6 +1,8 @@
 from src.domain.port.vector_repository import VectorRepository
 from src.domain.entity.page import Page
 from weaviate import WeaviateClient
+from weaviate.classes.query import Filter
+
 from typing import List
 from weaviate.classes.query import Rerank
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -26,8 +28,7 @@ class WeaviateVectorPageRepository(VectorRepository):
         self.text_splitter = SemanticChunker(
             embeddings=hf_embeddings,
             min_chunk_size=200,
-            breakpoint_threshold_amount=75,
-            
+            breakpoint_threshold_amount=75,   
         )
         # Note: assume collection already created with multi-tenancy enabled.
 
@@ -95,3 +96,9 @@ class WeaviateVectorPageRepository(VectorRepository):
     def delete(self, page_id: str, organization_id: str):
         tenant_col = self._get_tenant_collection(organization_id)
         tenant_col.data.delete_by_id(page_id)
+    
+    def delete_by_parent_id(self, parent_id:str, organization_id:str):
+        tenant_col = self._get_tenant_collection(organization_id)
+        where_filter = Filter.by_property("document_id").equal(parent_id)
+        tenant_col.data.delete_many(
+        where=where_filter)
