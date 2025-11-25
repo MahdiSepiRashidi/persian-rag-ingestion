@@ -6,7 +6,7 @@ from src.domain.entity.ingestion_job import IngestionJob
 class IngestionJobRepository(ABC):
 
     @abstractmethod
-    def create(self, object_id:str) -> IngestionJob:
+    def create(self, object_id:str, status: IngestionJobStatus=IngestionJobStatus.LISTED, message: str=None) -> IngestionJob:
         pass
 
     @abstractmethod

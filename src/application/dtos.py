@@ -1,6 +1,6 @@
 from src.domain.base_domain_model import BaseDomainModel
 from typing import List
-
+from uuid import UUID
 class PostObjectResponse(BaseDomainModel):
     status: str
     object_id: str
@@ -21,6 +21,7 @@ class IngestObjectResponse(BaseDomainModel):
     status: str
     object_id: str
     organization_id: str
+    job_id: UUID
 
 class AnswerDTO(BaseDomainModel):
     organization_id: str

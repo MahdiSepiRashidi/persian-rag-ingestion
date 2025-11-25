@@ -34,7 +34,8 @@ def get_ingest_document():
         ingestion_service=ingestion_service,
         object_repo=object_repo,
         vector_repo=vector_repo,
-        organization_repo=organization_repo
+        organization_repo=organization_repo,
+        ingestion_job_repo=get_ingestion_job_repo()
     )
     logging.info("Ingest_document use case created...")
     return INGEST_DOCUMENT

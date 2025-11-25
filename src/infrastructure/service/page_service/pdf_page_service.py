@@ -133,7 +133,7 @@ class PdfPageService(PageService):
                 logging.warning(f"Attempt {attempt} failed with error: {e}")
                 if attempt == retries:
                     logging.error(f"All {retries} attempts failed for page {page.pagenum}")
-                    raise
+                    raise Exception
                 sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
                 logging.info(f"Retrying in {sleep_time:.1f} seconds...")
                 time.sleep(sleep_time)
