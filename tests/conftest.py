@@ -6,13 +6,14 @@ from weaviate import WeaviateClient
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.domain.entity.object import Object
 from src.domain.entity.page import Page
+from src.domain.entity.ingestion_job import IngestionJob
 from src.infrastructure.database.minio.client import get_minio_client
-from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION
-
+from src.infrastructure.database.weaviate.definitions import PAGE_DEFINITION, INGESTION_JOB_DEFINITION
 from src.infrastructure.database.weaviate.weaviate_vector_page_repository import WeaviateVectorPageRepository
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
 from src.infrastructure.database.minio.object_repository import MinioObjectRepository
 from src.domain.dtos import Object
+from dependencies import get_ingestion_job_repo
 @pytest.fixture(scope="session")
 def weaviate_client():
     """
@@ -26,12 +27,19 @@ def weaviate_client():
         pytest.fail(f"Failed to connect to Weaviate: {e}")
 
     vector_content_collection_name = "page_test"
+    ingestion_job_collection_name = "ingestion_job_test"
 
     if client.collections.exists(vector_content_collection_name):
         client.collections.delete(vector_content_collection_name)
+    
+    if client.collections.exists(ingestion_job_collection_name):
+        client.collections.delete(ingestion_job_collection_name)
+    
     PAGE_DEFINITION["name"] = vector_content_collection_name
+    INGESTION_JOB_DEFINITION["name"] = ingestion_job_collection_name
 
     col2 = client.collections.create(**PAGE_DEFINITION)
+    col3 = client.collections.create(**INGESTION_JOB_DEFINITION)
     
     # Yield the client to the tests
     yield client
@@ -40,6 +48,9 @@ def weaviate_client():
     # Clean up the collection after all tests are done
     if client.collections.exists(vector_content_collection_name):
         client.collections.delete(vector_content_collection_name)
+    
+    if client.collections.exists(ingestion_job_collection_name):
+        client.collections.delete(ingestion_job_collection_name)
     client.close()
 
 @pytest.fixture(scope="session")
@@ -53,6 +64,9 @@ def minio_organization_repository(minio_client):
 @pytest.fixture(scope="session")
 def minio_object_repository(minio_client):
     return MinioObjectRepository(minio_client)
+@pytest.fixture(scope="session")
+def weaviate_ingestion_job_repository():
+    return get_ingestion_job_repo("IngestionJobTest")
 
 @pytest.fixture(scope="session")
 def Doc():
@@ -102,3 +116,7 @@ def persist_object_dto():
         length=length,
         parent_id="test2"
     )
+
+@pytest.fixture(scope="session")
+def ingestion_job():
+    return IngestionJob(object_id="test")

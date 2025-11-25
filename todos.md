@@ -6,3 +6,4 @@ weaviate.exceptions.WeaviateQueryError: Query call with protocol GRPC search fai
 4. make both weaviate vectorizer and semantic chunker vectorizer to be local. now one uses api and the other uses locally loaded model
 5. user should get error if a file other that pdf, docx, xlsx, csv, png, jpg, jpeg is uploaded
 6. do not ingest a document if it is already ingested
+7. change the architecture to producer-consumer

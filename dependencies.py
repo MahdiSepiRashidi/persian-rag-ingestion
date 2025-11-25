@@ -3,6 +3,7 @@ from src.domain.service.ingestion_service import IngestionService
 from src.application.use_cases.ingest_document import IngestDocument
 from src.infrastructure.database.minio.object_repository import MinioObjectRepository
 from src.infrastructure.database.weaviate.weaviate_vector_page_repository import WeaviateVectorPageRepository
+from src.infrastructure.database.weaviate.weaviate_ingestion_job_repository import WeaviateIngestionJobRepository
 from src.infrastructure.database.weaviate.client import get_weaviate_client
 from src.infrastructure.database.minio.client import get_minio_client
 from src.infrastructure.database.minio.organization_repository import MinioOrganizationRepository
@@ -19,6 +20,7 @@ ANSWER = None
 VECTOR_PAGE_REPOSITORY = None
 OBJECT_REPOSITORY = None
 ORGANIZATION_REPOSITORY = None
+INGESTION_JOB_REPOSITORY = None
 def get_ingest_document():
     global INGEST_DOCUMENT
     if INGEST_DOCUMENT is not None:
@@ -91,5 +93,14 @@ def get_delete_object():
     DELETE_OBJECT = DeleteObject(object_repo, organization_repo, vector_repo)
     logging.info("Delete_object use case created...")
     return DELETE_OBJECT
+
+def get_ingestion_job_repo(name="IngestionJob"):
+    global INGESTION_JOB_REPOSITORY
+    if INGESTION_JOB_REPOSITORY is not None:
+        return INGESTION_JOB_REPOSITORY
+    INGESTION_JOB_REPOSITORY = WeaviateIngestionJobRepository(get_weaviate_client(), name)
+    logging.info("Ingestion_job_repository created...")
+    return INGESTION_JOB_REPOSITORY
+
 
 

@@ -51,8 +51,30 @@ PAGE_DEFINITION = {
     "reranker_config": wvc.config.Configure.Reranker.cohere(model="rerank-multilingual-v3.0")
 }
 
+INGESTION_JOB_DEFINITION = {
+    "name": "IngestionJob",
+    "description": "to keep track of ingestion files",
+    "properties": [
+        wvc.config.Property(
+            name="object_id",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True
+        ),
+        wvc.config.Property(
+            name="status",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True
+        ),
+        wvc.config.Property(
+            name="message",
+            data_type=wvc.config.DataType.TEXT,
+            index_filterable=True
+        ),
+        ]
+}
+
 # =============================================================
 # Helper
 # =============================================================
 def weaviate_schema_classes() -> List[Dict[str, Any]]:
-    return [PAGE_DEFINITION]
+    return [PAGE_DEFINITION, INGESTION_JOB_DEFINITION]
