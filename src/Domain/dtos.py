@@ -10,6 +10,6 @@ class Object(BaseDomainModel):
     organization_id: str
     object_name: str
     data: bytes
-    object_type: str
+    object_type: ObjectType
     length: int
     parent_object_id: str|None = None

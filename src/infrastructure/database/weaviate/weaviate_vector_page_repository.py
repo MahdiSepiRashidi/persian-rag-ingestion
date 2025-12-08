@@ -19,7 +19,7 @@ class WeaviateVectorPageRepository(VectorRepository):
         # You can configure device/encoding arguments here
         hf_embeddings = HuggingFaceEmbeddings(
             model_name=hf_model_name,
-            model_kwargs={'device': 'cuda'}, # Use 'cuda' if you have a compatible GPU
+            model_kwargs={'device': 'cpu'}, # Use 'cuda' if you have a compatible GPU
             encode_kwargs={'normalize_embeddings': True} # Recommended for vector similarity
         )
 

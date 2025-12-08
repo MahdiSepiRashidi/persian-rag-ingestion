@@ -24,7 +24,7 @@ def test_get_document_success(minio_object_repository: MinioObjectRepository, mi
     minio_object_repository.create(persist_object_dto)
     document = minio_object_repository.get_document(persist_object_dto.organization_id, persist_object_dto.object_id)
     assert document.object_id == persist_object_dto.object_id
-    assert document.object_type.value == persist_object_dto.object_type
+    assert document.object_type == persist_object_dto.object_type
     assert document.data == persist_object_dto.data
 
     #clean up

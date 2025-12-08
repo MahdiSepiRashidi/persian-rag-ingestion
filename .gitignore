@@ -9,7 +9,6 @@ wheels/
 # Virtual environments
 .venv
 .env
-.vscode
 tests/static/output
 data.pkl
 
