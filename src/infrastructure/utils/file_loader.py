@@ -1,6 +1,7 @@
 from pathlib import Path
-from io import BytesIO
+
 import requests
+
 
 def load_bytes(location: str) -> bytes:
     # determine if the “location” is a URL (starts with http:// or https://)

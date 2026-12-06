@@ -1,9 +1,11 @@
-from typing import List
-from src.domain.entity.page import Page
+import logging
 import threading
 import time
 from abc import abstractmethod
-import logging
+from typing import List
+
+from src.domain.entity.page import Page
+
 
 class PageService:
     def __init__(self, ingestion_limit_per_minute=15):
@@ -16,7 +18,7 @@ class PageService:
     @abstractmethod
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         pass
-    
+
     @abstractmethod
     def _summarize(self, page: Page) -> Page:
         pass
@@ -24,7 +26,7 @@ class PageService:
     def summarize(self, page):
         self.acquire()
         return self._summarize(page)
-    
+
     @abstractmethod
     def _ocr(self, page: Page) -> Page:
         pass

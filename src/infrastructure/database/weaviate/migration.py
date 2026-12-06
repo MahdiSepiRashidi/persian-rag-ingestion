@@ -1,11 +1,13 @@
 import logging
+
 import weaviate
+
 from .definitions import weaviate_schema_classes
 
 
 def ensure_schema(client: weaviate.WeaviateClient) -> None:
     """
-    Idempotently creates Document and Content classes.
+    Idempotently creates the Page and IngestionJob collections.
     """
     existing = {c for c in client.collections.list_all()}
     # for name in existing:
@@ -14,7 +16,7 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
     for cls in classes_to_create:
         name = cls["name"]
         if name in existing:
-            #client.collections.delete(name)
+            # client.collections.delete(name)
             logging.info("Class %s already exists – skipping", name)
             continue
 
@@ -30,7 +32,7 @@ def ensure_schema(client: weaviate.WeaviateClient) -> None:
 
     # Warm up the vectorizer model (triggers download if missing)
     if "Page" not in existing:
-        logging.info("Warming up text2vec-transformers model...")
+        logging.info("Warming up the Hugging Face vectorizer model...")
         try:
             client.collections.get("Page")
         except Exception as e:

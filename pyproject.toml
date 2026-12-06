@@ -1,11 +1,23 @@
 [project]
 name = "data-ingestion"
 version = "0.1.0"
-description = "Add your description here"
+description = "Persian-first document ingestion and RAG API with page-level OCR, hybrid search, and cited answers."
 readme = "README.md"
 requires-python = ">=3.13"
+authors = [
+    { name = "MahdiSepiRashidi", url = "https://github.com/MahdiSepiRashidi" },
+]
+keywords = [
+    "rag",
+    "retrieval-augmented-generation",
+    "persian-nlp",
+    "document-ai",
+    "ocr",
+    "fastapi",
+    "weaviate",
+    "minio",
+]
 dependencies = [
-    "pytest>=8.0.0",
     "python-bidi>=0.6.7",
     "uvicorn>=0.38.0",
     "weaviate-client>=4.17.0",
@@ -28,3 +40,28 @@ dependencies = [
     "langchain-huggingface>=1.0.1",
     "pyinstrument>=5.1.1",
 ]
+
+[project.urls]
+Repository = "https://github.com/MahdiSepiRashidi/persian-rag-ingestion"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+exclude = ["experiments", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+markers = [
+    "integration: requires Docker services and API keys",
+]
+addopts = "-m 'not integration'"

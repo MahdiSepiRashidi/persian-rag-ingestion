@@ -1,5 +1,7 @@
-from pydantic import BaseModel
 from enum import Enum
+
+from pydantic import BaseModel
+
 
 class BaseDomainModel(BaseModel):
     """Custom base class that converts Enums to values on dump but keeps type internally."""

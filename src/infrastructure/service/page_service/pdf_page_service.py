@@ -1,13 +1,16 @@
-from src.domain.service.page_service import PageService
-from src.domain.entity.page import Page
-from src.domain.value_object.object_type import ObjectType
-from typing import List
 import logging
-from io import BytesIO
-from PyPDF2 import PdfReader, PdfWriter
-from google import genai
 import os
 import time
+from io import BytesIO
+from typing import List
+
+from google import genai
+from PyPDF2 import PdfReader, PdfWriter
+
+from src.domain.entity.page import Page
+from src.domain.service.page_service import PageService
+from src.domain.value_object.object_type import ObjectType
+
 
 class PdfPageService(PageService):
     def __init__(self):
@@ -17,7 +20,7 @@ class PdfPageService(PageService):
         the page is in farsi so focus to understand them accurately.
         The output should be in farsi. try to mention each section of page such as paragraphs, tables, images and charts contents in brief
         """
-        self.ocr_prompt ="""
+        self.ocr_prompt = """
         ### IMPORTANT INSTRUCTIONS:
         Analyze the pdf page and provide a detailed description in farsi, following the structured steps below.
         Include all requested information clearly and comprehensively.
@@ -71,12 +74,14 @@ class PdfPageService(PageService):
             page_bytes = buffer.getvalue()
             buffer.close()
 
-            page_list.append(Page(
-                document_id=document_id,
-                pagenum=i+1,
-                data=page_bytes,
-                object_type=ObjectType.PDF
-            ))
+            page_list.append(
+                Page(
+                    document_id=document_id,
+                    pagenum=i + 1,
+                    data=page_bytes,
+                    object_type=ObjectType.PDF,
+                )
+            )
 
         logging.info(f"{len(page_list)} pages extracted from document {document_id}")
         return page_list
@@ -87,8 +92,7 @@ class PdfPageService(PageService):
             try:
                 my_file = BytesIO(page.data)
                 my_file = self.genai_client.files.upload(
-                    file=my_file,
-                    config={"mime_type": "application/pdf"}
+                    file=my_file, config={"mime_type": "application/pdf"}
                 )
 
                 response = self.genai_client.models.generate_content(
@@ -108,15 +112,14 @@ class PdfPageService(PageService):
                 sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
                 logging.info(f"Retrying in {sleep_time:.1f} seconds...")
                 time.sleep(sleep_time)
-        
+
     def _ocr(self, page: Page, retries: int = 3, backoff: float = 1.0) -> Page:
         """Summarize a page with retry logic for API calls."""
         for attempt in range(1, retries + 1):
             try:
                 my_file = BytesIO(page.data)
                 my_file = self.genai_client.files.upload(
-                    file=my_file,
-                    config={"mime_type": "application/pdf"}
+                    file=my_file, config={"mime_type": "application/pdf"}
                 )
 
                 response = self.genai_client.models.generate_content(
@@ -133,9 +136,7 @@ class PdfPageService(PageService):
                 logging.warning(f"Attempt {attempt} failed with error: {e}")
                 if attempt == retries:
                     logging.error(f"All {retries} attempts failed for page {page.pagenum}")
-                    raise Exception
+                    raise
                 sleep_time = backoff * (2 ** (attempt - 1))  # exponential backoff
                 logging.info(f"Retrying in {sleep_time:.1f} seconds...")
                 time.sleep(sleep_time)
-
-        

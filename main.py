@@ -1,22 +1,27 @@
-import sys
+import logging
 import os
+import sys
+
+import dotenv
 from fastapi import FastAPI
 from uvicorn import run
-import logging
-from src.presentation import object
-from src.presentation import answer
-from src.presentation import ingest
-import dotenv
-import logging
-from src.infrastructure.database.weaviate.migration import ensure_schema
+
+from dependencies import (
+    get_answer_use_case,
+    get_ingest_document,
+    get_ingestion_job_repo,
+    get_post_object,
+)
 from src.infrastructure.database.weaviate.client import get_weaviate_client
-from dependencies import get_ingest_document, get_post_object, get_answer_use_case, get_ingestion_job_repo
+from src.infrastructure.database.weaviate.migration import ensure_schema
+from src.presentation import answer, ingest, object
+
 
 def set_logger():
 
     # Get the root logger
     root_logger = logging.getLogger()
-    logging_level = os.getenv("LOG_LEVEL")
+    logging_level = os.getenv("LOG_LEVEL", "INFO")
     root_logger.setLevel(logging_level)
 
     # Remove all existing handlers (if any)
@@ -25,8 +30,7 @@ def set_logger():
 
     # Console handler
     console_handler = logging.StreamHandler(sys.stdout)
-    console_handler.setFormatter(logging.Formatter(
-        '%(asctime)s - %(levelname)s - %(message)s'))
+    console_handler.setFormatter(logging.Formatter("%(asctime)s - %(levelname)s - %(message)s"))
     root_logger.addHandler(console_handler)
 
     # Test

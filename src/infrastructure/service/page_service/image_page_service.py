@@ -1,15 +1,16 @@
-from src.domain.service.page_service import PageService
-from src.domain.entity.page import Page
-from src.domain.value_object.object_type import ObjectType
-from typing import List
-from PIL import Image
 import io
-from google import genai
 import os
-from io import BytesIO
-import time
-import logging
+from typing import List
+
+from google import genai
+from PIL import Image
+
+from src.domain.entity.page import Page
+from src.domain.service.page_service import PageService
+from src.domain.value_object.object_type import ObjectType
 from src.infrastructure.service.page_service.pdf_page_service import PdfPageService
+
+
 class ImagePageService(PageService):
     def __init__(self):
         super().__init__()
@@ -51,6 +52,7 @@ class ImagePageService(PageService):
         It must be fluid and comprehensible.
         ...
         """
+
     def extract(self, file_bytes, document_id) -> List[Page]:
         # Step 1: Open the image
         with Image.open(io.BytesIO(file_bytes)) as img:
@@ -63,7 +65,10 @@ class ImagePageService(PageService):
             pdf_bytes = pdf_buffer.getvalue()
 
         # Step 3: Return as a Page object (like your PNG example)
-        return [Page(pagenum=1, data=pdf_bytes, document_id=document_id, object_type=ObjectType.PDF)]
+        return [
+            Page(pagenum=1, data=pdf_bytes, document_id=document_id, object_type=ObjectType.PDF)
+        ]
+
     def _summarize(self, page: Page) -> Page:
         return self.pdf_page_service._summarize(page)
 

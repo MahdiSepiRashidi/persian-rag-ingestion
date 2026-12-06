@@ -1,12 +1,15 @@
 # infrastructure/database/weaviate/client.py
-import weaviate
-import time
 import logging
-from weaviate import WeaviateClient
 import os
-from weaviate.classes.config import Reconfigure
+import time
+
+import weaviate
+from weaviate import WeaviateClient
+
 log = logging.getLogger(__name__)
 WEAVIATE_CLIENT = None
+
+
 def get_weaviate_client() -> WeaviateClient:
     """
     Returns a ready Weaviate client.
@@ -17,15 +20,14 @@ def get_weaviate_client() -> WeaviateClient:
         return WEAVIATE_CLIENT
     HUGGINGFACE_TOKEN = os.getenv("HUGGINGFACE_API_KEY")
     COHERE_TOKEN = os.getenv("COHERE_API_KEY")
-    WEAVIATE_HOST = os.getenv("WEAVIATE_HOST")
-    WEAVIATE_PORT = os.getenv("WEAVIATE_PORT")
+    WEAVIATE_HOST = os.getenv("WEAVIATE_HOST", "localhost")
+    WEAVIATE_PORT = int(os.getenv("WEAVIATE_PORT", "8080"))
 
-    
     client = weaviate.connect_to_local(
-            host=WEAVIATE_HOST,
-            port=WEAVIATE_PORT,
-            headers={"X-HuggingFace-Api-Key": HUGGINGFACE_TOKEN, "X-Cohere-Api-Key": COHERE_TOKEN}
-        )
+        host=WEAVIATE_HOST,
+        port=WEAVIATE_PORT,
+        headers={"X-HuggingFace-Api-Key": HUGGINGFACE_TOKEN, "X-Cohere-Api-Key": COHERE_TOKEN},
+    )
 
     log.info("Waiting for Weaviate to be ready...")
     for i in range(30):

@@ -1,16 +1,19 @@
-from src.domain.service.page_service import PageService
-from src.domain.entity.page import Page
-from typing import List
 import io
-import pandas as pd
-from src.domain.value_object.object_type import ObjectType
 import logging
-import time
-from google import genai
 import os
-from openpyxl import load_workbook, Workbook
+import time
 from copy import copy
-from openpyxl.styles import Font, Border, Fill, Alignment
+from typing import List
+
+import pandas as pd
+from google import genai
+from openpyxl import Workbook, load_workbook
+
+from src.domain.entity.page import Page
+from src.domain.service.page_service import PageService
+from src.domain.value_object.object_type import ObjectType
+
+
 class ExcelPageService(PageService):
     def __init__(self):
         super().__init__()
@@ -23,13 +26,13 @@ class ExcelPageService(PageService):
          Missing Data: If a field is empty, null, nan, or looks like a placeholder (e.g., "-", "N/A"), OMIT IT from the narrative completely. Do not say "The value is missing." Just stay silent on that point.
          Correction: Expand obvious abbreviations (e.g., "bk" $\rightarrow$ "Black", "w/o" $\rightarrow$ "without") if you are confident. Fix encoding errors (e.g., "cafÃ©" $\rightarrow$ "café").
          Output: Return ONLY the final narrative paragraph. Do not include preamble or "Here is the narrative"."""
-    
+
     def extract(self, file_bytes: bytes, document_id: str) -> List[Page]:
         original_wb = load_workbook(io.BytesIO(file_bytes))
         pages = []
         for i, sheet_name in enumerate(original_wb.sheetnames):
             original_sheet = original_wb[sheet_name]
-            
+
             # Create a new workbook for this sheet
             new_wb = Workbook()
             new_wb.remove(new_wb.active)  # remove default sheet
@@ -51,17 +54,17 @@ class ExcelPageService(PageService):
                             new_cell.alignment = copy(cell.alignment)
             output_stream = io.BytesIO()
             new_wb.save(output_stream)
-            pages.append(Page(
-                document_id=document_id,
-                pagenum=i+1,
-                data=output_stream.getvalue(),
-                object_type=ObjectType.EXCEL
-            ))
-
+            pages.append(
+                Page(
+                    document_id=document_id,
+                    pagenum=i + 1,
+                    data=output_stream.getvalue(),
+                    object_type=ObjectType.EXCEL,
+                )
+            )
 
         return pages
 
-    
     def _summarize(self, page: Page) -> Page:
         pass
 
@@ -74,8 +77,7 @@ class ExcelPageService(PageService):
                 csv_buffer = io.BytesIO()
                 df.to_csv(csv_buffer, index=False, encoding="utf-8-sig")
                 my_file = self.genai_client.files.upload(
-                    file=csv_buffer,
-                    config={"mime_type": ObjectType.CSV.value}
+                    file=csv_buffer, config={"mime_type": ObjectType.CSV.value}
                 )
 
                 response = self.genai_client.models.generate_content(
